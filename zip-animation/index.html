@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website එක Zip File එකක් විදියට Download කරගන්න</title>
+<style>
+  @font-face { font-family: 'NotoSinhala'; src: url(fonts/sinhala.woff2) format('woff2'); font-weight: 100 900; unicode-range: U+0964-0965, U+0D81-0DF4, U+200C-200D, U+25CC; }
+  @font-face { font-family: 'Inter'; src: url(fonts/inter.woff2) format('woff2'); font-weight: 100 900; }
+
+  :root {
+    --bg: #07060f;
+    --violet: #8b5cf6;
+    --cyan: #22d3ee;
+    --green: #10b981;
+    --pink: #f472b6;
+    --chat: #212121;
+    --chat-2: #2f2f2f;
+    --text: #ececec;
+    --muted: #a3a3a3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: 'Inter', 'NotoSinhala', system-ui, sans-serif; color: var(--text); }
+
+  /* 1080 x 1920 stage, scaled to fit the window */
+  #stage {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: var(--bg); transform-origin: center center; flex: none;
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .55; will-change: transform; }
+  #b1 { width: 760px; height: 760px; background: radial-gradient(circle, #7c3aed, transparent 65%); left: -220px; top: -160px; }
+  #b2 { width: 820px; height: 820px; background: radial-gradient(circle, #0891b2, transparent 65%); right: -300px; top: 620px; }
+  #b3 { width: 700px; height: 700px; background: radial-gradient(circle, #db2777, transparent 65%); left: -200px; bottom: -260px; opacity: .35; }
+  #grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 80%);
+  }
+  .spark { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 3px rgba(167,139,250,.8); }
+
+  /* ---------- Title ---------- */
+  #title {
+    position: absolute; left: 70px; right: 70px; top: 96px; text-align: center;
+    font-family: 'NotoSinhala', 'Inter', sans-serif; font-weight: 800;
+    font-size: 64px; line-height: 1.38; letter-spacing: -.2px;
+  }
+  #title .w { display: inline-block; margin: 0 .13em; will-change: transform, opacity, filter; }
+  #title .hl {
+    background: linear-gradient(100deg, var(--cyan), var(--violet) 50%, var(--pink));
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  #title .en { font-family: 'Inter', sans-serif; font-weight: 800; }
+  #underline {
+    position: absolute; left: 50%; top: 478px; height: 6px; width: 260px; margin-left: -130px; border-radius: 6px;
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink)); transform-origin: center;
+  }
+  #badge {
+    position: absolute; left: 50%; top: 40px; transform: translateX(-50%);
+    padding: 10px 26px; border-radius: 999px; font: 600 24px 'Inter', sans-serif; letter-spacing: 3px;
+    color: #c4b5fd; background: rgba(139,92,246,.14); border: 1px solid rgba(139,92,246,.4); white-space: nowrap;
+  }
+
+  /* ---------- Chat window ---------- */
+  #win {
+    position: absolute; left: 70px; top: 522px; width: 940px; height: 1196px;
+    background: var(--chat); border-radius: 34px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.09);
+    box-shadow: 0 50px 120px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.03), 0 0 120px -10px rgba(139,92,246,.35);
+    will-change: transform, opacity;
+  }
+  #bar { height: 66px; background: #181818; display: flex; align-items: center; padding: 0 26px; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .dot { width: 16px; height: 16px; border-radius: 50%; }
+  #url { margin-left: 22px; flex: 1; height: 38px; border-radius: 10px; background: #2a2a2a; color: #9a9a9a; font-size: 20px; display: flex; align-items: center; padding: 0 18px; gap: 10px; }
+  #dlIcon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; position: relative; }
+  #dlIcon svg { width: 28px; height: 28px; }
+  #dlRing { position: absolute; inset: 0; }
+  #header { height: 78px; display: flex; align-items: center; padding: 0 34px; font: 600 30px 'Inter', sans-serif; gap: 10px; color: #e5e5e5; }
+  #header .chev { color: #8a8a8a; font-size: 22px; }
+  #header .model { margin-left: auto; font-size: 20px; font-weight: 500; color: #9d9d9d; border: 1px solid #3a3a3a; padding: 8px 16px; border-radius: 999px; }
+
+  #thread { position: absolute; left: 0; right: 0; top: 144px; bottom: 170px; padding: 30px 48px; display: flex; flex-direction: column; gap: 34px; }
+  #empty { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font: 600 46px 'Inter', sans-serif; color: #f2f2f2; }
+  #empty small { display: block; margin-top: 16px; font: 400 24px 'Inter'; color: #8d8d8d; }
+
+  #ububble {
+    align-self: flex-end; max-width: 720px; background: var(--chat-2); border-radius: 30px; padding: 24px 32px;
+    font: 500 31px/1.55 'NotoSinhala', 'Inter', sans-serif; color: #f1f1f1; transform-origin: bottom right;
+  }
+  #ai { display: flex; gap: 22px; align-items: flex-start; }
+  #avatar { width: 56px; height: 56px; flex: none; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  #avatar svg { width: 34px; height: 34px; }
+  #aiBody { flex: 1; padding-top: 6px; }
+  #aiText { font: 400 31px/1.6 'NotoSinhala', 'Inter', sans-serif; color: #ececec; min-height: 50px; }
+  #thinking { display: flex; gap: 10px; padding-top: 18px; }
+  #thinking i { width: 14px; height: 14px; border-radius: 50%; background: #d4d4d4; display: block; }
+
+  #card {
+    margin-top: 26px; width: 100%; max-width: 760px; border-radius: 26px; padding: 26px; display: flex; align-items: center; gap: 24px;
+    background: linear-gradient(145deg, #2c2c2c, #262626); border: 1px solid #3c3c3c; transform-origin: top left; position: relative; overflow: hidden;
+  }
+  #card .shine { position: absolute; top: 0; bottom: 0; width: 160px; background: linear-gradient(100deg, transparent, rgba(255,255,255,.12), transparent); transform: skewX(-20deg); }
+  #zipIco { width: 92px; height: 108px; flex: none; }
+  #fileMeta { flex: 1; min-width: 0; white-space: nowrap; }
+  #fileName { font: 600 31px 'Inter', sans-serif; color: #fafafa; }
+  #fileInfo { font: 400 23px 'Inter', sans-serif; color: #9a9a9a; margin-top: 8px; }
+  #dlBtn {
+    position: relative; overflow: hidden; height: 74px; min-width: 250px; padding: 0 26px; border-radius: 999px;
+    background: #fff; color: #111; font: 700 27px 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  #dlFill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #34d399, #10b981); }
+  #dlLabel { position: relative; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+  #dlLabel svg { width: 28px; height: 28px; }
+
+  #composer {
+    position: absolute; left: 40px; right: 40px; bottom: 54px; min-height: 104px; border-radius: 52px;
+    background: var(--chat-2); border: 2px solid transparent; display: flex; align-items: center; padding: 14px 16px 14px 34px; gap: 20px;
+  }
+  #plus { width: 44px; height: 44px; border-radius: 50%; color: #cfcfcf; font: 300 44px/40px 'Inter'; text-align: center; flex: none; }
+  #inputText { flex: 1; font: 400 30px/1.5 'NotoSinhala', 'Inter', sans-serif; color: #f2f2f2; min-height: 45px; word-break: break-word; }
+  #inputText .ph { color: #8b8b8b; }
+  #caret { display: inline-block; width: 3px; height: 36px; background: #fff; vertical-align: -7px; margin-left: 2px; }
+  #send { width: 72px; height: 72px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #676767; position: relative; }
+  #send svg { width: 34px; height: 34px; }
+  #hint { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font: 400 18px 'Inter'; color: #7a7a7a; }
+
+  /* Toast */
+  #toast {
+    position: absolute; right: 26px; top: 84px; width: 480px; padding: 22px 24px; border-radius: 22px; display: flex; gap: 18px; align-items: center;
+    background: rgba(28,28,28,.96); border: 1px solid rgba(16,185,129,.5); box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 40px rgba(16,185,129,.25); z-index: 5;
+  }
+  #toast .ok { width: 58px; height: 58px; border-radius: 50%; background: var(--green); display: grid; place-items: center; flex: none; }
+  #toast .ok svg { width: 32px; height: 32px; }
+  #toast b { display: block; font: 600 25px 'Inter'; color: #fff; }
+  #toast span { font: 400 21px 'NotoSinhala', 'Inter'; color: #a7f3d0; }
+
+  /* Fly icon + cursor + effects */
+  #fly { position: absolute; width: 70px; height: 82px; z-index: 20; pointer-events: none; }
+  #cursor { position: absolute; left: 0; top: 0; width: 52px; height: 52px; z-index: 30; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+  .ripple { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 4px solid rgba(255,255,255,.9); z-index: 29; pointer-events: none; }
+  .conf { position: absolute; width: 14px; height: 22px; border-radius: 3px; z-index: 25; }
+
+  /* Steps */
+  #steps { position: absolute; left: 0; right: 0; top: 1748px; display: flex; justify-content: center; gap: 22px; }
+  .step {
+    display: flex; align-items: center; gap: 14px; padding: 16px 26px; border-radius: 999px;
+    font: 600 26px 'NotoSinhala', 'Inter', sans-serif; color: #9ca3af;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); white-space: nowrap;
+  }
+  .step .n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 21px 'Inter'; background: rgba(255,255,255,.08); color: #d1d5db; }
+  .step.on { color: #fff; border-color: rgba(139,92,246,.75); background: rgba(139,92,246,.2); box-shadow: 0 0 30px rgba(139,92,246,.4); }
+  .step.on .n { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #fff; }
+  .step.done { color: #a7f3d0; border-color: rgba(16,185,129,.5); }
+  .step.done .n { background: var(--green); color: #fff; }
+  #brandline { position: absolute; left: 0; right: 0; top: 1858px; text-align: center; font: 500 21px 'Inter'; color: rgba(255,255,255,.35); letter-spacing: 6px; }
+
+  #fade { position: absolute; inset: 0; background: var(--bg); z-index: 50; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="b1"></div>
+  <div class="blob" id="b2"></div>
+  <div class="blob" id="b3"></div>
+  <div id="grid"></div>
+  <div id="sparks"></div>
+
+  <div id="badge">AI TIP • ZIP DOWNLOAD</div>
+  <h1 id="title"></h1>
+  <div id="underline"></div>
+
+  <div id="win">
+    <div id="bar">
+      <span class="dot" style="background:#ff5f57"></span>
+      <span class="dot" style="background:#febc2e"></span>
+      <span class="dot" style="background:#28c840"></span>
+      <div id="url">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        chatgpt.com
+      </div>
+      <div id="dlIcon">
+        <svg id="dlRing" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="125.7" transform="rotate(-90 23 23)" id="ringC"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#cfcfcf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="dlArrow"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+      </div>
+    </div>
+    <div id="header">ChatGPT <span class="chev">▾</span><span class="model">Website Helper</span></div>
+
+    <div id="empty">What can I help with?<small>ඕනෑම AI Tool එකක මේ විදියටම වැඩ කරනවා</small></div>
+
+    <div id="thread">
+      <div id="ububble"></div>
+      <div id="ai">
+        <div id="avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.3 9.7 21.5 12 14.3 14.3 12 21.5 9.7 14.3 2.5 12 9.7 9.7Z"/></svg>
+        </div>
+        <div id="aiBody">
+          <div id="thinking"><i></i><i></i><i></i></div>
+          <div id="aiText"></div>
+          <div id="card">
+            <div class="shine" id="shine"></div>
+            <svg id="zipIco" viewBox="0 0 92 108">
+              <defs><linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+              <path d="M10 4h50l28 28v66a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6Z" fill="url(#zg)"/>
+              <path d="M60 4v22a6 6 0 0 0 6 6h22" fill="#fde68a"/>
+              <g fill="#78350f"><rect x="30" y="10" width="10" height="7" rx="1"/><rect x="40" y="18" width="10" height="7" rx="1"/><rect x="30" y="26" width="10" height="7" rx="1"/><rect x="40" y="34" width="10" height="7" rx="1"/><rect x="30" y="42" width="10" height="7" rx="1"/><rect x="31" y="52" width="18" height="20" rx="4"/></g>
+              <rect x="36" y="60" width="8" height="6" rx="2" fill="#fbbf24"/>
+              <text x="46" y="94" text-anchor="middle" font-family="Inter" font-weight="800" font-size="17" fill="#78350f">ZIP</text>
+            </svg>
+            <div id="fileMeta">
+              <div id="fileName">my-website.zip</div>
+              <div id="fileInfo">ZIP Archive • 2.4 MB • 18 files</div>
+            </div>
+            <div id="dlBtn"><div id="dlFill"></div><div id="dlLabel"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="composer">
+      <div id="plus">+</div>
+      <div id="inputText"></div>
+      <div id="send"><svg viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></div>
+    </div>
+    <div id="hint">AI can make mistakes. Check important info.</div>
+
+    <div id="toast">
+      <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></div>
+      <div><b>my-website.zip</b><span>Download එක සාර්ථකයි! • 2.4 MB</span></div>
+    </div>
+  </div>
+
+  <svg id="fly" viewBox="0 0 92 108"><path d="M10 4h50l28 28v66a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6Z" fill="#f59e0b"/><path d="M60 4v22a6 6 0 0 0 6 6h22" fill="#fde68a"/><text x="46" y="80" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#78350f">ZIP</text></svg>
+  <div id="confetti"></div>
+  <div id="ripples"></div>
+
+  <svg id="cursor" viewBox="0 0 32 32"><path d="M6 3.5 25.5 17.6 16.3 18.9 21.7 28.4 17.9 30.4 12.6 20.8 6 27Z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></svg>
+
+  <div id="steps">
+    <div class="step" id="s1"><span class="n">1</span>Type කරන්න</div>
+    <div class="step" id="s2"><span class="n">2</span>Send කරන්න</div>
+    <div class="step" id="s3"><span class="n">3</span>Download කරන්න</div>
+  </div>
+  <div id="brandline">WORKS WITH ANY AI TOOL</div>
+
+  <div id="fade"></div>
+</div>
+
+<script>
+(() => {
+  const DURATION = 17.5;
+  const TITLE = [
+    ['ඔයා'], ['මොන'], ['AI', 'en hl'], ['Tool', 'en hl'], ['එක'], ['Use', 'en'], ['කරත්'], ['මෙහෙම'],
+    ['Type', 'en'], ['කරලා'], ['ඔයාට'], ['Zip', 'en hl'], ['File', 'en hl'], ['එක'], ['Download', 'en hl'], ['කරගන්න'], ['පුලුවන්']
+  ];
+  const PROMPT = 'මගේ Website එක මට Zip File එහෙකින් Download කරගන්න පුලුවන් විදියට දෙන්න';
+  const REPLY = 'හරි! ඔයාගේ Website එකේ සියලුම Files එක Zip File එකකට දාලා තියෙනවා. පහළින් Download කරගන්න.';
+
+  const $ = id => document.getElementById(id);
+  const stage = $('stage');
+
+  // ---------- helpers ----------
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const prog = (t, a, b) => clamp((t - a) / (b - a));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const easeOut = p => 1 - Math.pow(1 - p, 3);
+  const easeInOut = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const backOut = p => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+  const rand = s => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const seg = new Intl.Segmenter('si', { granularity: 'grapheme' });
+  const graphemes = s => Array.from(seg.segment(s), x => x.segment);
+
+  // ---------- build title ----------
+  const title = $('title');
+  TITLE.forEach(([w, cls]) => { const s = document.createElement('span'); s.className = 'w ' + (cls || ''); s.textContent = w; title.appendChild(s); });
+  const titleWords = [...title.querySelectorAll('.w')];
+
+  // sparks
+  const sparks = [];
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement('div'); d.className = 'spark'; $('sparks').appendChild(d);
+    sparks.push({ el: d, x: rand(i) * 1080, y: rand(i + 50) * 1920, sp: 18 + rand(i + 9) * 40, ph: rand(i + 3) * 6.28, sz: .4 + rand(i + 7) * .8 });
+  }
+
+  // typing schedule (grapheme based so Sinhala letters never break)
+  const pg = graphemes(PROMPT);
+  const T_TYPE0 = 2.7, T_TYPE1 = 7.6;
+  const weights = pg.map((g, i) => (g === ' ' ? 1.9 : 1) * (0.65 + rand(i + 100) * 0.7));
+  const wsum = weights.reduce((a, b) => a + b, 0);
+  const typeTimes = []; { let acc = 0; for (const w of weights) { acc += w; typeTimes.push(T_TYPE0 + (acc / wsum) * (T_TYPE1 - T_TYPE0)); } }
+
+  const rWords = REPLY.split(' ');
+  const T_REPLY0 = 10.0, T_REPLY1 = 11.4;
+
+  // confetti
+  const confetti = [];
+  const COLORS = ['#22d3ee', '#8b5cf6', '#f472b6', '#fbbf24', '#10b981', '#ffffff'];
+  for (let i = 0; i < 70; i++) {
+    const d = document.createElement('div'); d.className = 'conf'; d.style.background = COLORS[i % COLORS.length]; $('confetti').appendChild(d);
+    const a = -Math.PI / 2 + (rand(i + 400) - .5) * 2.4;
+    const v = 700 + rand(i + 500) * 900;
+    confetti.push({ el: d, vx: Math.cos(a) * v, vy: Math.sin(a) * v, rot: rand(i + 600) * 720 - 360, s: .5 + rand(i + 700) * .7 });
+  }
+
+  // ripples
+  const CLICKS = [2.55, 8.35, 12.75];
+  const ripples = CLICKS.map(() => { const d = document.createElement('div'); d.className = 'ripple'; $('ripples').appendChild(d); return d; });
+
+  // ---------- geometry ----------
+  let scale = 1;
+  function center(el) {
+    const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    return { x: (r.left - s.left + r.width / 2) / scale, y: (r.top - s.top + r.height / 2) / scale };
+  }
+
+  // ---------- render one frame at time t ----------
+  function render(t) {
+    // background motion
+    $('b1').style.transform = `translate(${Math.sin(t * .4) * 80}px, ${Math.cos(t * .3) * 60}px)`;
+    $('b2').style.transform = `translate(${Math.cos(t * .35) * 90}px, ${Math.sin(t * .45) * 80}px)`;
+    $('b3').style.transform = `translate(${Math.sin(t * .5) * 70}px, ${Math.cos(t * .25) * 50}px)`;
+    $('grid').style.backgroundPosition = `0 ${t * 20}px`;
+    sparks.forEach(s => {
+      const y = ((s.y - t * s.sp) % 1920 + 1920) % 1920;
+      s.el.style.transform = `translate(${s.x + Math.sin(t + s.ph) * 20}px, ${y}px) scale(${s.sz})`;
+      s.el.style.opacity = (.25 + .55 * (0.5 + 0.5 * Math.sin(t * 2 + s.ph))).toFixed(3);
+    });
+
+    // badge + title
+    const bp = easeOut(prog(t, 0, .6));
+    $('badge').style.opacity = bp; $('badge').style.transform = `translateX(-50%) translateY(${(1 - bp) * -30}px)`;
+    titleWords.forEach((w, i) => {
+      const p = prog(t, .15 + i * .07, .75 + i * .07);
+      const e = backOut(p);
+      w.style.opacity = clamp(p * 1.6);
+      w.style.transform = `translateY(${(1 - e) * 60}px) scale(${.85 + .15 * e})`;
+      w.style.filter = `blur(${(1 - easeOut(p)) * 14}px)`;
+      if (w.classList.contains('hl')) w.style.backgroundPosition = `${(t * 40) % 200}% 0`;
+    });
+    const up = easeOut(prog(t, 1.5, 2.1));
+    $('underline').style.transform = `scaleX(${up})`; $('underline').style.opacity = up;
+
+    // window entrance
+    const wp = prog(t, .9, 1.9);
+    $('win').style.opacity = clamp(wp * 1.5);
+    $('win').style.transform = `translateY(${(1 - easeOut(wp)) * 260}px) scale(${.9 + .1 * backOut(wp)}) perspective(1600px) rotateX(${(1 - easeOut(wp)) * 14}deg)`;
+
+    // composer typing
+    const typed = typeTimes.filter(x => x <= t).length;
+    const sent = t >= 8.4;
+    const caretOn = t > 2.55 && !sent && (Math.floor(t * 2.4) % 2 === 0 || (typed > 0 && typed < pg.length));
+    const inp = $('inputText');
+    if (sent || typed === 0) {
+      inp.innerHTML = (t > 2.55 && !sent ? '' : '') + `<span class="ph">Ask anything</span>`;
+      if (caretOn && !sent) inp.innerHTML = `<span id="caret"></span><span class="ph">Ask anything</span>`;
+    } else {
+      inp.textContent = pg.slice(0, typed).join('');
+      if (caretOn) inp.insertAdjacentHTML('beforeend', '<span id="caret"></span>');
+    }
+    const focused = t > 2.55 && !sent;
+    $('composer').style.borderColor = focused ? 'rgba(139,92,246,.8)' : 'transparent';
+    $('composer').style.boxShadow = focused ? '0 0 0 6px rgba(139,92,246,.15), 0 0 40px rgba(139,92,246,.25)' : 'none';
+    const ready = typed > 0 && !sent;
+    const sendPulse = ready && t > 7.6 ? 1 + Math.sin((t - 7.6) * 12) * .06 : 1;
+    $('send').style.background = ready ? '#fff' : '#676767';
+    $('send').style.transform = `scale(${t > 8.3 && t < 8.45 ? .85 : sendPulse})`;
+
+    // empty state
+    const ep = prog(t, 8.3, 8.7);
+    $('empty').style.opacity = 1 - ep; $('empty').style.transform = `translateY(${-ep * 40}px)`;
+
+    // user bubble
+    const ub = $('ububble');
+    if (t >= 8.4) {
+      ub.style.display = 'block'; ub.textContent = PROMPT;
+      const p = prog(t, 8.4, 8.9);
+      ub.style.opacity = clamp(p * 2); ub.style.transform = `translateY(${(1 - easeOut(p)) * 120}px) scale(${.8 + .2 * backOut(p)})`;
+    } else ub.style.display = 'none';
+
+    // assistant
+    const ai = $('ai');
+    if (t >= 8.9) {
+      ai.style.display = 'flex';
+      const p = prog(t, 8.9, 9.3);
+      ai.style.opacity = p; ai.style.transform = `translateY(${(1 - easeOut(p)) * 30}px)`;
+      $('avatar').style.transform = t < 10 ? `scale(${1 + Math.sin(t * 8) * .06})` : 'scale(1)';
+    } else ai.style.display = 'none';
+    const thinking = t >= 8.9 && t < T_REPLY0;
+    $('thinking').style.display = thinking ? 'flex' : 'none';
+    [...$('thinking').children].forEach((d, i) => { const b = Math.sin(t * 9 - i * .9); d.style.transform = `translateY(${Math.min(0, b) * 10}px)`; d.style.opacity = .4 + .6 * Math.max(0, -b); });
+    const rn = Math.floor(prog(t, T_REPLY0, T_REPLY1) * rWords.length);
+    $('aiText').style.display = t >= T_REPLY0 ? 'block' : 'none';
+    $('aiText').textContent = rWords.slice(0, rn).join(' ');
+
+    // file card
+    const card = $('card');
+    if (t >= 11.5) {
+      card.style.display = 'flex';
+      const p = prog(t, 11.5, 12.0);
+      card.style.opacity = clamp(p * 2); card.style.transform = `scale(${.7 + .3 * backOut(p)})`;
+      $('shine').style.left = `${lerp(-200, 900, prog(t, 11.9, 12.7))}px`;
+    } else card.style.display = 'none';
+
+    // download button states
+    const dp = easeInOut(prog(t, 12.8, 14.2));
+    const done = t >= 14.2;
+    $('dlFill').style.width = `${t >= 12.8 ? dp * 100 : 0}%`;
+    const dlBtn = $('dlBtn');
+    dlBtn.style.transform = `scale(${t > 12.7 && t < 12.85 ? .9 : (t > 12.2 && t < 12.8 ? 1 + Math.sin((t - 12.2) * 14) * .04 : 1)})`;
+    dlBtn.style.background = done ? '#10b981' : '#fff';
+    const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>';
+    let label;
+    if (done) label = `${check}<span style="color:#fff">Downloaded</span>`;
+    else if (t >= 12.8) label = `<span style="color:${dp > .55 ? '#fff' : '#111'}">${Math.round(dp * 100)}%</span>`;
+    else label = `${arrow}<span>Download</span>`;
+    if ($('dlLabel').innerHTML !== label) $('dlLabel').innerHTML = label;
+
+    // browser download ring + toast
+    $('ringC').style.strokeDashoffset = 125.7 * (1 - (t >= 12.8 ? dp : 0));
+    $('dlIcon').style.background = t >= 12.8 ? 'rgba(16,185,129,.15)' : 'transparent';
+    $('dlArrow').style.stroke = done ? '#10b981' : '#cfcfcf';
+    $('dlIcon').style.transform = `scale(${1 + (t > 14.0 && t < 14.5 ? Math.sin(prog(t, 14.0, 14.5) * Math.PI) * .35 : 0)})`;
+    const tp = prog(t, 14.3, 14.8);
+    $('toast').style.opacity = clamp(tp * 2) * (1 - prog(t, 16.6, 17));
+    $('toast').style.transform = `translateX(${(1 - backOut(tp)) * 560}px)`;
+
+    // flying zip icon: from card button -> browser download icon
+    const fp = prog(t, 12.85, 14.05);
+    const fly = $('fly');
+    if (fp > 0 && fp < 1) {
+      const a = center($('zipIco')), b = center($('dlIcon'));
+      const e = easeInOut(fp);
+      const x = lerp(a.x, b.x, e), y = lerp(a.y, b.y, e) - Math.sin(e * Math.PI) * 260;
+      fly.style.display = 'block';
+      fly.style.transform = `translate(${x - 35}px, ${y - 41}px) rotate(${e * 360}deg) scale(${1 - e * .6})`;
+      fly.style.opacity = fp < .9 ? 1 : (1 - fp) * 10;
+    } else fly.style.display = 'none';
+
+    // confetti burst at the button when finished
+    const ct = t - 14.2;
+    if (ct > 0 && ct < 2.6) {
+      const o = center(dlBtn);
+      confetti.forEach(c => {
+        const x = o.x + c.vx * ct * .55, y = o.y + c.vy * ct * .55 + 900 * ct * ct * .5;
+        c.el.style.display = 'block';
+        c.el.style.transform = `translate(${x}px, ${y}px) rotate(${c.rot * ct}deg) scale(${c.s})`;
+        c.el.style.opacity = 1 - prog(ct, 1.6, 2.6);
+      });
+    } else confetti.forEach(c => c.el.style.display = 'none');
+
+    // cursor path
+    const P = {
+      start: { x: 900, y: 1650 },
+      input: (() => { const c = center($('inputText')); return { x: c.x - 120, y: c.y }; })(),
+      send: center($('send')),
+      btn: t >= 11.5 ? center(dlBtn) : { x: 760, y: 1100 },
+      rest: { x: 880, y: 1600 },
+    };
+    const keys = [
+      [0, P.start], [1.8, P.start], [2.5, P.input], [7.6, P.input], [8.25, P.send], [11.8, P.send], [12.65, P.btn], [14.6, P.btn], [15.6, P.rest]
+    ];
+    let cp = keys[keys.length - 1][1];
+    for (let i = 0; i < keys.length - 1; i++) {
+      const [ta, pa] = keys[i], [tb, pb] = keys[i + 1];
+      if (t >= ta && t < tb) { const e = easeInOut(prog(t, ta, tb)); cp = { x: lerp(pa.x, pb.x, e), y: lerp(pa.y, pb.y, e) - Math.sin(e * Math.PI) * 40 }; break; }
+    }
+    const pressed = CLICKS.some(c => t > c - .08 && t < c + .1);
+    const cur = $('cursor');
+    cur.style.transform = `translate(${cp.x - 8}px, ${cp.y - 4}px) scale(${pressed ? .82 : 1})`;
+    cur.style.opacity = clamp(prog(t, 1.6, 2.0)) * (1 - prog(t, 15.4, 15.9));
+    CLICKS.forEach((c, i) => {
+      const p = prog(t, c, c + .55); const r = ripples[i];
+      if (p > 0 && p < 1) { r.style.display = 'block'; r.style.left = cp.x + 'px'; r.style.top = cp.y + 'px'; r.style.transform = `scale(${1 + p * 5})`; r.style.opacity = 1 - p; }
+      else r.style.display = 'none';
+    });
+
+    // step chips
+    const stepState = (on, dn) => t >= dn ? 'step done' : (t >= on ? 'step on' : 'step');
+    $('s1').className = stepState(2.5, 8.35);
+    $('s2').className = stepState(8.35, 11.5);
+    $('s3').className = stepState(11.5, 14.2);
+    ['s1', 's2', 's3'].forEach((id, i) => {
+      const on = [2.5, 8.35, 11.5][i];
+      const p = prog(t, on, on + .4);
+      $(id).style.transform = `scale(${1 + Math.sin(p * Math.PI) * .1})`;
+    });
+    const sp = easeOut(prog(t, 1.4, 2.2));
+    $('steps').style.opacity = sp; $('steps').style.transform = `translateY(${(1 - sp) * 40}px)`;
+    $('brandline').style.opacity = sp;
+
+    // loop fade
+    $('fade').style.opacity = Math.max(1 - prog(t, 0, .35), prog(t, DURATION - .5, DURATION));
+  }
+
+  // ---------- fit + play ----------
+  function fit() {
+    if (window.__capture) { scale = 1; stage.style.transform = 'none'; return; }
+    scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+    stage.style.transform = `scale(${scale})`;
+  }
+  addEventListener('resize', fit);
+  window.renderAt = t => { scale = 1; render(t); };
+
+  document.fonts.ready.then(() => {
+    window.__capture = new URLSearchParams(location.search).has('capture');
+    fit();
+    if (window.__capture) { document.body.style.display = 'block'; render(0); window.__ready = true; return; }
+    const t0 = performance.now();
+    const loop = now => { render(((now - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>
