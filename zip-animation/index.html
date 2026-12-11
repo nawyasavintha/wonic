@@ -26,7 +26,7 @@
   /* 1080 x 1920 stage, scaled to fit the window */
   #stage {
     position: relative; width: 1080px; height: 1920px; overflow: hidden;
-    background: var(--bg); transform-origin: center center; flex: none;
+    background: var(--bg); flex: none;
   }
   .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .55; will-change: transform; }
   #b1 { width: 760px; height: 760px; background: radial-gradient(circle, #7c3aed, transparent 65%); left: -220px; top: -160px; }
@@ -157,6 +157,13 @@
   #brandline { position: absolute; left: 0; right: 0; top: 1858px; text-align: center; font: 500 21px 'Inter'; color: rgba(255,255,255,.35); letter-spacing: 6px; }
 
   #fade { position: absolute; inset: 0; background: var(--bg); z-index: 50; pointer-events: none; }
+  #sound {
+    position: fixed; right: 14px; top: 14px; z-index: 100; display: flex; align-items: center; gap: 10px;
+    padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); cursor: pointer;
+    background: rgba(20,18,32,.85); color: #fff; font: 600 15px 'Inter', sans-serif; backdrop-filter: blur(8px);
+  }
+  #sound:hover { border-color: rgba(139,92,246,.8); }
+  #sound svg { width: 20px; height: 20px; }
 </style>
 </head>
 <body>
@@ -247,6 +254,9 @@
   <div id="fade"></div>
 </div>
 
+<button id="sound" type="button" aria-pressed="false"></button>
+<audio id="sfx" src="sfx/sfx.m4a" preload="auto"></audio>
+
 <script>
 (() => {
   const DURATION = 17.5;
@@ -289,6 +299,7 @@
   const weights = pg.map((g, i) => (g === ' ' ? 1.9 : 1) * (0.65 + rand(i + 100) * 0.7));
   const wsum = weights.reduce((a, b) => a + b, 0);
   const typeTimes = []; { let acc = 0; for (const w of weights) { acc += w; typeTimes.push(T_TYPE0 + (acc / wsum) * (T_TYPE1 - T_TYPE0)); } }
+  window.__typeTimes = typeTimes; window.__typeChars = pg;
 
   const rWords = REPLY.split(' ');
   const T_REPLY0 = 10.0, T_REPLY1 = 11.4;
@@ -498,7 +509,8 @@
   function fit() {
     if (window.__capture) { scale = 1; stage.style.transform = 'none'; return; }
     scale = Math.min(innerWidth / 1080, innerHeight / 1920);
-    stage.style.transform = `scale(${scale})`;
+    stage.style.cssText += ';position:absolute;left:50%;top:50%;transform-origin:center center';
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
   }
   addEventListener('resize', fit);
   window.renderAt = t => { scale = 1; render(t); };
@@ -507,8 +519,30 @@
     window.__capture = new URLSearchParams(location.search).has('capture');
     fit();
     if (window.__capture) { document.body.style.display = 'block'; render(0); window.__ready = true; return; }
-    const t0 = performance.now();
-    const loop = now => { render(((now - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+    let t0 = performance.now();
+    const audio = $('sfx'), btn = $('sound');
+    let soundOn = false;
+    const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+    const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>';
+    const paint = () => { btn.innerHTML = soundOn ? ICON_ON + 'Sound on' : ICON_OFF + 'Tap for sound'; btn.setAttribute('aria-pressed', soundOn); };
+    paint();
+    btn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      if (soundOn) { t0 = performance.now(); audio.currentTime = 0; audio.play(); }  // restart in sync
+      else audio.pause();
+      paint();
+    });
+    let lastT = 0;
+    const loop = now => {
+      const t = ((now - t0) / 1000) % DURATION;
+      if (soundOn) {
+        if (t < lastT) { audio.currentTime = 0; audio.play(); }                 // loop wrap
+        else if (Math.abs(audio.currentTime - t) > 0.12) audio.currentTime = t;  // drift fix
+      }
+      lastT = t;
+      render(t);
+      requestAnimationFrame(loop);
+    };
     requestAnimationFrame(loop);
   });
 })();
