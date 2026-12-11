@@ -270,7 +270,7 @@ def build(type_times, type_chars):
         place(blip([660, 740, 830][k % 3], 0.1), at, 0.07, -0.2)
 
     # Reply streams in: tiny ticks per word
-    words = 16
+    words = 12  # words in the AI reply
     for k in range(words):
         at = 10.0 + k * (1.4 / words)
         place(blip(rng.uniform(1900, 2300), 0.04), at, 0.05, -0.2)
