@@ -81,11 +81,11 @@ const CARD = {
   event:        'සමඟ විවාහප්‍රාප්ත වීමේ මංගල්‍යය',
   date:         '2027 වූ ජනවාරි මස 27 වන දින',
   time:         '',                                  // e.g. 'පෙ.ව. 09.00 සිට ප.ව. 04.00 දක්වා' (empty = not shown)
-  poruwa:       'පෝරුවේ චාරිත්‍රය පෙ.ව. 10.30',
+  poruwa:       'පෝරුවේ චාරිත්‍රය පෙ.ව. 10.02',
   city:         'ඇඹිලිපිටිය',
   venue:        'HOTEL PRINCESS GARDEN',
   attend:       'එම අවස්ථාවට සහභාගී වන ලෙස',
-  invite:       ['සිදු කරන', 'ගෞරවණීය ආරාධනයයි !'],
+  invite:       ['ඔබට / ඔබ දෙපළට / ඔබ සැමට', 'ගෞරවණීය ආරාධනයයි !'],
   contactName:  'නවෝදා',
   contactPhone: '071 369 9286',
 };
@@ -126,14 +126,14 @@ document.querySelector('.content').innerHTML = `
     <svg class="couple" viewBox="0 0 200 250"></svg>
   </div>
   <div class="blk">
-    <div class="parents">${esc(CARD.brideParents)}</div>
-    <div class="label">${esc(CARD.brideLabel)}</div>
-    <div class="name" data-name="${esc(CARD.bride)}">${esc(CARD.bride)}</div>
-  </div>
-  <div class="blk">
     <div class="parents">${esc(CARD.groomParents)}</div>
     <div class="label">${esc(CARD.groomLabel)}</div>
     <div class="name" data-name="${esc(CARD.groom)}">${esc(CARD.groom)}</div>
+  </div>
+  <div class="blk">
+    <div class="parents">${esc(CARD.brideParents)}</div>
+    <div class="label">${esc(CARD.brideLabel)}</div>
+    <div class="name" data-name="${esc(CARD.bride)}">${esc(CARD.bride)}</div>
   </div>
   <div class="blk">
     <div class="event">${esc(CARD.event)}</div>
