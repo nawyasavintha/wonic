@@ -2,60 +2,66 @@
 <html lang="si">
 <head>
 <meta charset="UTF-8">
-<title>Wedding Card – A5</title>
+<title>Wedding Card</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   /* ======================================================================
-     A5 wedding invitation (148 x 210 mm). Open with ?bleed=3 for the
-     printer version (adds 3 mm bleed on every side). render.js makes PDFs.
+     Sizes: ?size=99x210 (A4 long side ÷ 3) or ?size=70x297 (A4 short side ÷ 3)
+     ?bleed=3 adds 3 mm bleed; ?nup=3 lays three cards on one A4 sheet.
+     Text sizes scale with the card width: --k for display text, --kb for body
+     text (never below a printable minimum). Set by the script below.
      ====================================================================== */
-  :root { --bleed: 0mm; --ink: #2f2b27; --soft: #4a443d; --gold: #b4873d; --rule: #6b6259; }
+  :root { --bleed: 0mm; --W: 99mm; --H: 210mm; --k: 1; --kb: 1; --mx: 8mm;
+          --ink: #2f2b27; --soft: #4a443d; --rule: #6b6259; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   @page { margin: 0; }
   html, body { background: #e9e4da; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #sheet {
-    position: relative; overflow: hidden; background: #fffdf9;
-    width: calc(148mm + 2 * var(--bleed)); height: calc(210mm + 2 * var(--bleed));
+  .sheet {
+    position: relative; overflow: hidden; background: #fffdf9; flex: none;
+    width: calc(var(--W) + 2 * var(--bleed)); height: calc(var(--H) + 2 * var(--bleed));
   }
-  @media screen { #sheet { margin: 10mm auto; box-shadow: 0 6px 30px rgba(0,0,0,.18); } }
-  #art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media screen { body:not(.nup) .sheet { margin: 10mm auto; box-shadow: 0 6px 30px rgba(0,0,0,.18); } }
+  body.nup { background: #fff; }
+  #sheetRow { display: flex; position: relative; }
+  .cutmark { position: absolute; width: 0; border-left: .2mm solid #555; height: 4mm; }
+  .art { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-  /* Text sits on the trimmed A5 area, centred, inside an 8 mm safe margin */
-  #trim { position: absolute; left: var(--bleed); top: var(--bleed); width: 148mm; height: 210mm; }
-  #content {
-    position: absolute; left: 20mm; right: 20mm; top: 11mm; bottom: 8mm;
-    display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--ink);
-    font-family: 'Abhaya Libre', serif;
+  /* Text sits on the trimmed card area, centred, inside the safe margin */
+  .trim { position: absolute; left: var(--bleed); top: var(--bleed); width: var(--W); height: var(--H); }
+  .content {
+    position: absolute; left: var(--mx); right: var(--mx); top: calc(var(--H) * .045); bottom: calc(var(--H) * .035);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    text-align: center; color: var(--ink); font-family: 'Abhaya Libre', serif;
   }
-  .heading {
-    font: 800 24pt/1.1 'Abhaya Libre', serif; color: #2f2b27; text-shadow: 0 0 1.2mm #fffdf9, 0 0 1.2mm #fffdf9, 0 0 2.5mm #fffdf9;
-  }
-  #couple { width: 41mm; height: 50mm; margin-top: 1.2mm; }
-  .parents { font: 400 11.5pt/1.25 'Abhaya Libre', serif; color: var(--soft); margin-top: 2.2mm; }
-  .label { font: 400 11pt/1.2 'Abhaya Libre', serif; color: var(--soft); }
-  .name { font: 400 38pt/1.05 'Abhaya Libre', serif; font-synthesis: none; color: var(--ink); margin-top: .2mm; }
+  .blk { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .heading { font: 800 calc(var(--k) * 24pt)/1.1 'Abhaya Libre', serif; color: #2f2b27;
+             text-shadow: 0 0 1.2mm #fffdf9, 0 0 1.2mm #fffdf9, 0 0 2.5mm #fffdf9; }
+  .couple { width: min(calc(var(--k) * 46mm), calc(var(--W) - 2 * var(--mx))); aspect-ratio: 4 / 5; height: auto; margin-top: 1mm; }
+  .parents { font: 400 calc(var(--kb) * 11.5pt)/1.25 'Abhaya Libre', serif; color: var(--soft); text-wrap: balance; }
+  .label { font: 400 calc(var(--kb) * 11pt)/1.25 'Abhaya Libre', serif; color: var(--soft); }
+  .name { font: 400 calc(var(--k) * 38pt)/1.05 'Abhaya Libre', serif; font-synthesis: none; color: var(--ink); margin-top: .2mm; }
   /* Names in SINHA Samadi 2012 (legacy FM-layout font): text is converted by fm-convert.js */
-  .name.legacy { font: 400 34pt/1.12 'SINHA Samadi', serif; margin-top: .4mm; }
-  .rule { width: 82mm; height: 0; border-top: .35mm solid var(--rule); }
-  .event { font: 500 12pt/1.3 'Abhaya Libre', serif; color: var(--soft); margin: .8mm 0 .9mm; }
-  .date { font: 600 17pt/1.3 'Abhaya Libre', serif; color: var(--ink); margin: .6mm 0 .7mm; }
-  .time { font: 500 12pt/1.3 'Abhaya Libre', serif; color: var(--soft); margin-top: 1.6mm; }
-  .poruwa { font: 400 11pt/1.25 'Abhaya Libre', serif; color: var(--soft); }
-  .city { font: 500 12pt/1.2 'Abhaya Libre', serif; color: var(--soft); margin-top: 1.8mm; }
-  .venue { font: 500 23pt/1.15 'EB Garamond', serif; color: #4b433d; letter-spacing: .4pt; white-space: nowrap; }
-  .attend { font: 400 11pt/1.2 'Abhaya Libre', serif; color: var(--soft); }
-  .dots { width: 80mm; border-top: .45mm dotted #8d847a; margin-top: 4.5mm; }
-  .invite { font: 500 12.5pt/1.3 'Abhaya Libre', serif; color: var(--soft); margin-top: 2.2mm; }
-  .contact { font: 400 10pt/1.2 'Abhaya Libre', serif; color: var(--soft); margin-top: 2.6mm; }
-  .contact span { font-family: 'EB Garamond', serif; font-size: 9.5pt; letter-spacing: .3pt; }
+  .name.legacy { font: 400 calc(var(--k) * 36pt)/1.12 'SINHA Samadi', serif; margin-top: .4mm; }
+  .rule { width: 92%; height: 0; border-top: .3mm solid var(--rule); }
+  .event { font: 500 calc(var(--kb) * 12pt)/1.3 'Abhaya Libre', serif; color: var(--soft); margin-bottom: 1mm; text-wrap: balance; }
+  .date { font: 600 calc(var(--k) * 17pt)/1.3 'Abhaya Libre', serif; color: var(--ink); margin: .6mm 0 .7mm; }
+  .time { font: 500 calc(var(--kb) * 12pt)/1.3 'Abhaya Libre', serif; color: var(--soft); margin-top: 1.4mm; }
+  .poruwa { font: 500 calc(var(--kb) * 12pt)/1.3 'Abhaya Libre', serif; color: var(--soft); margin-top: 1.4mm; }
+  .city { font: 500 calc(var(--kb) * 12pt)/1.2 'Abhaya Libre', serif; color: var(--soft); }
+  .venue { font: 500 calc(var(--k) * 23pt)/1.12 'EB Garamond', serif; color: #4b433d; letter-spacing: .3pt; text-wrap: balance; }
+  .attend { font: 400 calc(var(--kb) * 11pt)/1.2 'Abhaya Libre', serif; color: var(--soft); margin-top: .5mm; }
+  .dots { width: 88%; border-top: .4mm dotted #8d847a; }
+  .invite { font: 500 calc(var(--kb) * 12.5pt)/1.3 'Abhaya Libre', serif; color: var(--soft); margin-top: 2mm; }
+  .contact { font: 400 calc(var(--kb) * 10.5pt)/1.25 'Abhaya Libre', serif; color: var(--soft); margin-top: 2mm; }
+  .contact span { font-family: 'EB Garamond', serif; font-size: 1.05em; letter-spacing: .3pt; }
 </style>
 </head>
 <body>
-<div id="sheet">
-  <svg id="art" xmlns="http://www.w3.org/2000/svg"></svg>
-  <div id="trim"><div id="content"></div></div>
-</div>
+<div id="sheetRow"><div class="sheet">
+  <svg class="art" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="trim"><div class="content"></div></div>
+</div></div>
 
 <script src="fm-convert.js"></script>
 <script>
@@ -64,55 +70,81 @@
    ========================================================================= */
 const CARD = {
   heading:      'ස්වස්ති සිද්ධම්',
-  brideParents: 'සමරසිංහ මහතාගේ සහ එම මැතිනියගේ',
+  brideParents: 'ඉන්දුකා ප්‍රියදර්‍ශනී මැතිනියගේ සහ එම මහතාගේ',
   brideLabel:   'ආදරණීය දියණිය',
-  bride:        'සඳුනි',
-  groomParents: 'ප්‍රියන්ත ජයවර්ධන මහතාගේ සහ එම මැතිනියගේ',
+  bride:        'නවෝදා',
+  groomParents: 'ශ්‍රියාලතා ධර්‍මදාස මැතිනියගේ සහ එම මහතාගේ',
   groomLabel:   'ආදරණීය පුත්',
-  groom:        'කවිඳු',
+  groom:        'නවෝද්',
   event:        'සමඟ විවාහප්‍රාප්ත වීමේ මංගල්‍යය',
-  date:         '2027 වූ පෙබරවාරි මස 14 වන දින',
-  time:         'පෙ.ව. 09.00 සිට ප.ව. 04.00 දක්වා',
-  poruwa:       '(පෝරුව චාරිත්‍රය පෙ.ව. 09.30)',
-  city:         'ගම්පහ',
-  venue:        'HOTEL ROYAL GARDEN',
+  date:         '2027 වූ ජනවාරි මස 27 වන දින',
+  time:         '',                                  // e.g. 'පෙ.ව. 09.00 සිට ප.ව. 04.00 දක්වා' (empty = not shown)
+  poruwa:       'පෝරුවේ චාරිත්‍රය පෙ.ව. 10.30',
+  city:         'ඇඹිලිපිටිය',
+  venue:        'HOTEL PRINCESS GARDEN',
   attend:       'එම අවස්ථාවට සහභාගී වන ලෙස',
   invite:       ['සිදු කරන', 'ගෞරවණීය ආරාධනයයි !'],
-  contactName:  'කවිඳු',
-  contactPhone: '07X XXX XXXX',
+  contactName:  'නවෝදා',
+  contactPhone: '071 369 9286',
 };
 /* ========================================================================= */
 
 const params = new URLSearchParams(location.search);
+const [CW, CH] = (params.get('size') || '99x210').split('x').map(Number);   // trimmed card size, mm
 const BLEED = parseFloat(params.get('bleed') || '0');
-document.documentElement.style.setProperty('--bleed', BLEED + 'mm');
+const NUP = parseInt(params.get('nup') || '1', 10);
+// display text scales with the usable width (A5 design = 108 mm); body text never below ~7.5 pt
+const MX = Math.max(6, Math.min(20, CW * .09));
+const KW = (CW - 2 * MX) / 108;                       // width ratio vs the A5 text column
+const BOOST = CH / CW > 3.5 ? 1.9 : 1.4;              // very tall/narrow cards get bigger type (lines wrap)
+const K = Math.min(KW * BOOST, CH / 210);             // display text: names, heading, couple, date
+const KB = Math.min(K, Math.max(KW * (BOOST - .25), .8)); // body text (long lines may wrap)
+const root = document.documentElement.style;
+root.setProperty('--W', CW + 'mm'); root.setProperty('--H', CH + 'mm');
+root.setProperty('--bleed', BLEED + 'mm'); root.setProperty('--mx', MX + 'mm');
+root.setProperty('--k', K.toFixed(3)); root.setProperty('--kb', KB.toFixed(3));
 const pageStyle = document.createElement('style');
-pageStyle.textContent = `@page { size: ${148 + 2 * BLEED}mm ${210 + 2 * BLEED}mm; margin: 0 }`;
+pageStyle.textContent = NUP > 1
+  ? `@page { size: ${CW * NUP}mm ${CH}mm; margin: 0 }`
+  : `@page { size: ${CW + 2 * BLEED}mm ${CH + 2 * BLEED}mm; margin: 0 }`;
 document.head.appendChild(pageStyle);
 
 /* ---------------- text ---------------- */
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-document.getElementById('content').innerHTML = `
-  <div class="heading">${esc(CARD.heading)}</div>
-  <svg id="couple" viewBox="0 0 200 250"></svg>
-  <div class="parents">${esc(CARD.brideParents)}</div>
-  <div class="label">${esc(CARD.brideLabel)}</div>
-  <div class="name" data-name="${esc(CARD.bride)}">${esc(CARD.bride)}</div>
-  <div class="parents">${esc(CARD.groomParents)}</div>
-  <div class="label">${esc(CARD.groomLabel)}</div>
-  <div class="name" data-name="${esc(CARD.groom)}">${esc(CARD.groom)}</div>
-  <div class="event">${esc(CARD.event)}</div>
-  <div class="rule"></div>
-  <div class="date">${esc(CARD.date)}</div>
-  <div class="rule"></div>
-  <div class="time">${esc(CARD.time)}</div>
-  <div class="poruwa">${esc(CARD.poruwa)}</div>
-  <div class="city">${esc(CARD.city)}</div>
-  <div class="venue">${esc(CARD.venue)}</div>
-  <div class="attend">${esc(CARD.attend)}</div>
-  <div class="dots"></div>
-  <div class="invite">${CARD.invite.map(esc).join('<br>')}</div>
-  <div class="contact">${esc(CARD.contactName)} - <span>${esc(CARD.contactPhone)}</span></div>
+const opt = (cls, t) => t ? `<div class="${cls}">${esc(t)}</div>` : '';
+document.querySelector('.content').innerHTML = `
+  <div class="blk">
+    <div class="heading">${esc(CARD.heading)}</div>
+    <svg class="couple" viewBox="0 0 200 250"></svg>
+  </div>
+  <div class="blk">
+    <div class="parents">${esc(CARD.brideParents)}</div>
+    <div class="label">${esc(CARD.brideLabel)}</div>
+    <div class="name" data-name="${esc(CARD.bride)}">${esc(CARD.bride)}</div>
+  </div>
+  <div class="blk">
+    <div class="parents">${esc(CARD.groomParents)}</div>
+    <div class="label">${esc(CARD.groomLabel)}</div>
+    <div class="name" data-name="${esc(CARD.groom)}">${esc(CARD.groom)}</div>
+  </div>
+  <div class="blk">
+    <div class="event">${esc(CARD.event)}</div>
+    <div class="rule"></div>
+    <div class="date">${esc(CARD.date)}</div>
+    <div class="rule"></div>
+    ${opt('time', CARD.time)}
+    ${opt('poruwa', CARD.poruwa)}
+  </div>
+  <div class="blk">
+    <div class="city">${esc(CARD.city)}</div>
+    <div class="venue">${esc(CARD.venue)}</div>
+    <div class="attend">${esc(CARD.attend)}</div>
+  </div>
+  <div class="blk">
+    <div class="dots"></div>
+    <div class="invite">${CARD.invite.map(esc).join('<br>')}</div>
+    <div class="contact">${esc(CARD.contactName)} - <span>${esc(CARD.contactPhone)}</span></div>
+  </div>
 `;
 
 /* ---------------- couple illustration (original vector drawing) ---------------- */
@@ -135,7 +167,7 @@ document.getElementById('content').innerHTML = `
     .forEach(([x, y, r]) => bq += rose(x, y, r));
   [[124, 158], [149, 158], [136, 171], [128, 190], [144, 191]].forEach(([x, y]) => bq += `<circle cx="${x}" cy="${y}" r="1.6" fill="#e9d7a4"/>`);
 
-  document.getElementById('couple').innerHTML = `
+  document.querySelector('.couple').innerHTML = `
   <ellipse cx="100" cy="242" rx="78" ry="5" fill="#eadcc0" opacity=".7"/>
 
   <!-- ===== Groom ===== -->
@@ -208,9 +240,13 @@ document.getElementById('content').innerHTML = `
 
 /* ---------------- gold watercolour + line-art flowers (procedural, seeded) ---------------- */
 (function flowers() {
-  const W = 148 + 2 * BLEED, H = 210 + 2 * BLEED;
-  const svg = document.getElementById('art');
-  svg.setAttribute('viewBox', `${-BLEED} ${-BLEED} ${W} ${H}`);
+  const svg = document.querySelector('.art');
+  svg.setAttribute('viewBox', `${-BLEED} ${-BLEED} ${CW + 2 * BLEED} ${CH + 2 * BLEED}`);
+  // Clusters were designed on an A5 (148 x 210) canvas; each is anchored to its own corner/edge
+  // and scaled with the card width, so the design adapts to any card size.
+  const KC = Math.min(1, Math.max(.62, CW / 148));
+  let groups = '';
+  const group = (tf, draw) => { items = ''; top = ''; draw(); groups += `<g transform="${tf}">${items}<g filter="url(#wc)">${top}</g></g>`; };
   let seed = 11;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const R = (a, b) => a + (b - a) * rnd();
@@ -282,42 +318,43 @@ document.getElementById('content').innerHTML = `
     }
   }
 
-  // ---- composition (mm, trim coordinates; negative = into the bleed) ----
-  // top-left cluster
-  stem(['-4,50', '14,40', '30,34']); stem(['20,-4', '26,10', '44,16']);
-  leaf(24, 30, 15, -20); leaf(30, 18, 13, 10); leaf(4, 46, 13, 70); leaf(40, 8, 11, -30); leaf(-2, 30, 12, 40);
-  flower(9, 10, 22, 6, 12, .7);
-  flower(37, 2, 12, 5, 40, .5);
-  flower(2, 40, 11, 5, -20, .5);
-  bud(30, 34, 7, -25); bud(44, 16, 6, -10);
-  splatter(26, 22, 26, 60);
-  // top-right cluster
-  stem(['152,48', '136,38', '120,34']); leaf(124, 32, 14, 200); leaf(118, 16, 12, 170); leaf(146, 46, 12, 110); leaf(150, 28, 12, 150);
-  flower(139, 12, 20, 6, -8, .7);
-  flower(114, 2, 11, 5, 15, .5);
-  flower(148, 40, 10, 5, 30, .5);
-  bud(118, 35, 6.5, 205);
-  splatter(124, 22, 24, 55);
-  // side sprigs (kept faint, outside the text column)
-  stem(['-2,120', '7,104', '9,88']); leaf(9, 88, 8, -100, .3); leaf(7, 100, 7, -150); leaf(6, 108, 7, -30); bud(9, 88, 4.5, -95);
-  stem(['150,150', '141,136', '140,122']); leaf(140, 122, 8, -80, .3); leaf(142, 134, 7, -20); leaf(144, 140, 7, -150); bud(140, 122, 4.5, -85);
-  // bottom-right cluster
-  stem(['150,176', '138,188', '126,196']); leaf(128, 196, 12, 190); leaf(146, 182, 12, -100); leaf(120, 208, 11, 160);
-  flower(141, 203, 16, 6, 20, .65);
-  flower(126, 214, 9, 5, 0, .4);
-  bud(124, 194, 6, 200);
-  splatter(136, 200, 18, 40);
-  // bottom-left cluster
-  leaf(16, 200, 11, -20); leaf(4, 190, 11, -70); leaf(20, 212, 10, 10);
-  flower(5, 207, 13, 6, 5, .6);
-  splatter(10, 200, 14, 28);
+  // ---- composition (A5 design coordinates; negative = into the bleed) ----
+  group(`scale(${KC})`, () => {                                            // top-left
+    stem(['-4,50', '14,40', '30,34']); stem(['20,-4', '26,10', '44,16']);
+    leaf(24, 30, 15, -20); leaf(30, 18, 13, 10); leaf(4, 46, 13, 70); leaf(40, 8, 11, -30); leaf(-2, 30, 12, 40);
+    flower(9, 10, 22, 6, 12, .7); flower(37, 2, 12, 5, 40, .5); flower(2, 40, 11, 5, -20, .5);
+    bud(30, 34, 7, -25); bud(44, 16, 6, -10);
+    splatter(26, 22, 26, 60);
+  });
+  group(`translate(${CW},0) scale(${KC}) translate(-148,0)`, () => {         // top-right
+    stem(['152,48', '136,38', '120,34']); leaf(124, 32, 14, 200); leaf(118, 16, 12, 170); leaf(146, 46, 12, 110); leaf(150, 28, 12, 150);
+    flower(139, 12, 20, 6, -8, .7); flower(114, 2, 11, 5, 15, .5); flower(148, 40, 10, 5, 30, .5);
+    bud(118, 35, 6.5, 205);
+    splatter(124, 22, 24, 55);
+  });
+  group(`translate(0,${CH * .5}) scale(${KC}) translate(0,-104)`, () => {   // left sprig
+    stem(['-2,120', '7,104', '9,88']); leaf(9, 88, 8, -100, .3); leaf(7, 100, 7, -150); leaf(6, 108, 7, -30); bud(9, 88, 4.5, -95);
+  });
+  group(`translate(${CW},${CH * .64}) scale(${KC}) translate(-148,-136)`, () => { // right sprig
+    stem(['150,150', '141,136', '140,122']); leaf(140, 122, 8, -80, .3); leaf(142, 134, 7, -20); leaf(144, 140, 7, -150); bud(140, 122, 4.5, -85);
+  });
+  group(`translate(${CW},${CH}) scale(${KC}) translate(-148,-210)`, () => {   // bottom-right
+    stem(['150,176', '138,188', '126,196']); leaf(128, 196, 12, 190); leaf(146, 182, 12, -100); leaf(120, 208, 11, 160);
+    flower(141, 203, 16, 6, 20, .65); flower(126, 214, 9, 5, 0, .4);
+    bud(124, 194, 6, 200);
+    splatter(136, 200, 18, 40);
+  });
+  group(`translate(0,${CH}) scale(${KC}) translate(0,-210)`, () => {        // bottom-left
+    leaf(16, 200, 11, -20); leaf(4, 190, 11, -70); leaf(20, 212, 10, 10);
+    flower(5, 207, 13, 6, 5, .6);
+    splatter(10, 200, 14, 28);
+  });
 
   // faint line-art lotus behind the names (like the fan motif in the reference)
   let lotus = '';
-  const lx = 74, ly = 95;
   for (let i = -3; i <= 3; i++) {
     const a = -90 + i * 21, L = 34 - Math.abs(i) * 3.2;
-    lotus += `<path d="M0,0 C${L * .3},-8 ${L * .8},-7 ${L},0 C${L * .8},7 ${L * .3},8 0,0 Z M3,0 L${L * .92},0" transform="translate(${lx},${ly}) rotate(${a})" fill="none" stroke="#b8874c" stroke-width=".25"/>`;
+    lotus += `<path d="M0,0 C${L * .3},-8 ${L * .8},-7 ${L},0 C${L * .8},7 ${L * .3},8 0,0 Z M3,0 L${L * .92},0" transform="rotate(${a})" fill="none" stroke="#b8874c" stroke-width=".25"/>`;
   }
 
   svg.innerHTML = `
@@ -328,19 +365,38 @@ document.getElementById('content').innerHTML = `
         <feGaussianBlur stdDeviation=".35"/>
       </filter>
     </defs>
-    <g opacity=".11">${lotus}</g>
-    ${items}
-    <g filter="url(#wc)">${top}</g>`;
+    <g opacity=".11" transform="translate(${CW / 2},${CH * .47}) scale(${Math.max(K, .6)})">${lotus}</g>
+    ${groups}`;
 })();
 
-// Long names / hotel names shrink automatically so they never run past the margins
+// Long names / dates / hotel names shrink to fit the width; the hotel name may then wrap.
+// If everything is too tall for the card, the couple illustration shrinks first.
 function autoFit() {
-  const max = document.getElementById('content').clientWidth;
-  document.querySelectorAll('.venue, .name, .date, .parents').forEach(el => {
+  const content = document.querySelector('.content'), max = content.clientWidth;
+  document.querySelectorAll('.heading, .venue, .name, .date').forEach(el => {
+    const start = parseFloat(getComputedStyle(el).fontSize), floor = el.classList.contains('venue') ? start * .7 : 6;
     el.style.whiteSpace = 'nowrap';
-    let size = parseFloat(getComputedStyle(el).fontSize);
-    while (el.scrollWidth > max && size > 6) { size -= .5; el.style.fontSize = size + 'px'; }
+    let size = start;
+    while (el.scrollWidth > max && size > floor) { size -= .5; el.style.fontSize = size + 'px'; }
+    if (el.scrollWidth > max) el.style.whiteSpace = 'normal';   // venue: wrap onto two lines
   });
+  const couple = document.querySelector('.couple');
+  let w = couple.getBoundingClientRect().width;
+  const minGap = 2 * 96 / 25.4;   // keep at least ~2 mm between blocks
+  const tight = () => { const b = [...content.children]; let used = 0; b.forEach(x => used += x.offsetHeight); return used + minGap * (b.length - 1) > content.clientHeight; };
+  while (tight() && w > 40) { w *= .95; couple.style.width = w + 'px'; couple.style.height = w * 1.25 + 'px'; }
+}
+// ?nup=3: copy the finished card side by side on one A4 sheet, with cut marks at the edges
+function nUp() {
+  if (NUP < 2) return;
+  document.body.classList.add('nup');
+  const row = document.getElementById('sheetRow'), card = row.querySelector('.sheet');
+  for (let i = 1; i < NUP; i++) row.appendChild(card.cloneNode(true));
+  for (let i = 1; i < NUP; i++) for (const top of [true, false]) {
+    const m = document.createElement('div'); m.className = 'cutmark';
+    m.style.left = `calc(${CW * i}mm - .1mm)`; m.style[top ? 'top' : 'bottom'] = '0';
+    row.appendChild(m);
+  }
 }
 // Names: use the legacy SINHA Samadi font when its file is present (fonts/local/), else keep Unicode text
 async function legacyNames() {
@@ -350,7 +406,7 @@ async function legacyNames() {
     document.querySelectorAll('.name[data-name]').forEach(el => { el.textContent = toFM(el.dataset.name); el.classList.add('legacy'); });
   } catch (e) { console.warn('SINHA Samadi font not found - names stay in Abhaya Libre'); }
 }
-legacyNames().then(() => document.fonts.ready).then(() => { autoFit(); window.__ready = true; });
+legacyNames().then(() => document.fonts.ready).then(() => { autoFit(); nUp(); window.__ready = true; });
 </script>
 </body>
 </html>

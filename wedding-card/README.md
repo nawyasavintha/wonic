@@ -1,4 +1,4 @@
-# A5 Sinhala wedding invitation
+# Sinhala wedding invitation
 
 Edit the `CARD` block at the top of `card.html`, then run:
 
@@ -6,13 +6,22 @@ Edit the `CARD` block at the top of `card.html`, then run:
 node render.js
 ```
 
-Outputs in `output/`:
+Two card sizes (A4 cut into three), each in `output/<size>/`:
+
+| Size | How it comes from A4 |
+|---|---|
+| 99 × 210 mm | A4 long side ÷ 3 (DL-style) |
+| 70 × 297 mm | A4 short side ÷ 3 |
 
 | File | Use |
 |---|---|
-| `wedding-card-A5-print-3mm-bleed.pdf` | Give this to the print shop (154 × 216 mm incl. 3 mm bleed) |
-| `wedding-card-A5.pdf` | Exact A5 (148 × 210 mm), home printing |
-| `wedding-card-A5-300dpi.png` | Sharing on WhatsApp / Facebook |
+| `…-print-3mm-bleed.pdf` | Single card for the print shop (3 mm bleed on every side) |
+| `….pdf` | Single card, exact size |
+| `…-3-on-A4.pdf` | Three cards on one A4 sheet, with cut marks |
+| `…-300dpi.png` | Sharing on WhatsApp / Facebook |
+
+Open `card.html?size=99x210` (or `70x297`, `148x210`, …) in a browser to preview any size;
+text and flowers adapt to the card size automatically.
 
 ## Fonts
 
