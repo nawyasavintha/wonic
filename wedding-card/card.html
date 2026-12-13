@@ -22,9 +22,10 @@
     width: calc(var(--W) + 2 * var(--bleed)); height: calc(var(--H) + 2 * var(--bleed));
   }
   @media screen { body:not(.nup) .sheet { margin: 10mm auto; box-shadow: 0 6px 30px rgba(0,0,0,.18); } }
-  body.nup { background: #fff; }
+  html:has(body.nup), body.nup { background: #fff; }
   #sheetRow { display: flex; position: relative; }
-  .cutmark { position: absolute; width: 0; border-left: .2mm solid #555; height: 4mm; }
+  body.nup #sheetRow { position: absolute; gap: var(--gap); }
+  .crop { position: absolute; background: #444; }
   .art { position: absolute; inset: 0; width: 100%; height: 100%; }
 
   /* Text sits on the trimmed card area, centred, inside the safe margin */
@@ -37,12 +38,12 @@
   .blk { display: flex; flex-direction: column; align-items: center; width: 100%; }
   .heading { font: 800 calc(var(--k) * 24pt)/1.1 'Abhaya Libre', serif; color: #2f2b27;
              text-shadow: 0 0 1.2mm #fffdf9, 0 0 1.2mm #fffdf9, 0 0 2.5mm #fffdf9; }
-  .couple { width: min(calc(var(--k) * 46mm), calc(var(--W) - 2 * var(--mx))); aspect-ratio: 4 / 5; height: auto; margin-top: 1mm; }
+  .couple { width: min(calc(var(--k) / var(--ts) * 46mm), calc(var(--W) - 2 * var(--mx))); aspect-ratio: 4 / 5; height: auto; margin-top: 1mm; }
   .parents { font: 400 calc(var(--kb) * 11.5pt)/1.25 'Abhaya Libre', serif; color: var(--soft); text-wrap: balance; }
   .label { font: 400 calc(var(--kb) * 11pt)/1.25 'Abhaya Libre', serif; color: var(--soft); }
   .name { font: 400 calc(var(--k) * 38pt)/1.05 'Abhaya Libre', serif; font-synthesis: none; color: var(--ink); margin-top: .2mm; }
-  /* Names in SINHA Samadi 2012 (legacy FM-layout font): text is converted by fm-convert.js */
-  .name.legacy { font: 400 calc(var(--k) * 36pt)/1.12 'SINHA Samadi', serif; margin-top: .4mm; }
+  /* Names in SINHA Sithumina 2012 (legacy FM-layout font): text is converted by fm-convert.js */
+  .name.legacy { font: 400 calc(var(--k) * 38pt)/1.08 'SINHA Sithumina', serif; margin-top: .4mm; }
   .rule { width: 92%; height: 0; border-top: .3mm solid var(--rule); }
   .event { font: 500 calc(var(--kb) * 12pt)/1.3 'Abhaya Libre', serif; color: var(--soft); margin-bottom: 1mm; text-wrap: balance; }
   .date { font: 600 calc(var(--k) * 17pt)/1.3 'Abhaya Libre', serif; color: var(--ink); margin: .6mm 0 .7mm; }
@@ -90,22 +91,28 @@ const CARD = {
 /* ========================================================================= */
 
 const params = new URLSearchParams(location.search);
-const [CW, CH] = (params.get('size') || '99x210').split('x').map(Number);   // trimmed card size, mm
+const [CW, CH] = (params.get('size') || '127x177.8').split('x').map(Number); // trimmed card size, mm (5 x 7 in)
+const TEXT_SCALE = 1.15;   // ✏️ make all text bigger / smaller here
 const BLEED = parseFloat(params.get('bleed') || '0');
 const NUP = parseInt(params.get('nup') || '1', 10);
 // display text scales with the usable width (A5 design = 108 mm); body text never below ~7.5 pt
 const MX = Math.max(6, Math.min(20, CW * .09));
 const KW = (CW - 2 * MX) / 108;                       // width ratio vs the A5 text column
 const BOOST = CH / CW > 3.5 ? 1.9 : 1.4;              // very tall/narrow cards get bigger type (lines wrap)
-const K = Math.min(KW * BOOST, CH / 210);             // display text: names, heading, couple, date
-const KB = Math.min(K, Math.max(KW * (BOOST - .25), .8)); // body text (long lines may wrap)
+const K0 = Math.min(KW * BOOST, CH / 210);
+const K = K0 * TEXT_SCALE;                            // display text: names, heading, date
+const KB = Math.min(K0, Math.max(KW * (BOOST - .25), .8)) * TEXT_SCALE; // body text (long lines may wrap)
 const root = document.documentElement.style;
 root.setProperty('--W', CW + 'mm'); root.setProperty('--H', CH + 'mm');
 root.setProperty('--bleed', BLEED + 'mm'); root.setProperty('--mx', MX + 'mm');
-root.setProperty('--k', K.toFixed(3)); root.setProperty('--kb', KB.toFixed(3));
+root.setProperty('--k', K.toFixed(3)); root.setProperty('--kb', KB.toFixed(3)); root.setProperty('--ts', TEXT_SCALE);
+// ?nup=N: N cards on one A4 sheet (landscape if they fit side by side), centred, with crop marks
+const GAP = 10;
+const SHEET = (CW * NUP + GAP * (NUP - 1) <= 297 && CH <= 210) ? [297, 210] : [210, 297];
+root.setProperty('--gap', GAP + 'mm');
 const pageStyle = document.createElement('style');
 pageStyle.textContent = NUP > 1
-  ? `@page { size: ${CW * NUP}mm ${CH}mm; margin: 0 }`
+  ? `@page { size: ${SHEET[0]}mm ${SHEET[1]}mm; margin: 0 }`
   : `@page { size: ${CW + 2 * BLEED}mm ${CH + 2 * BLEED}mm; margin: 0 }`;
 document.head.appendChild(pageStyle);
 
@@ -386,25 +393,33 @@ function autoFit() {
   const tight = () => { const b = [...content.children]; let used = 0; b.forEach(x => used += x.offsetHeight); return used + minGap * (b.length - 1) > content.clientHeight; };
   while (tight() && w > 40) { w *= .95; couple.style.width = w + 'px'; couple.style.height = w * 1.25 + 'px'; }
 }
-// ?nup=3: copy the finished card side by side on one A4 sheet, with cut marks at the edges
+// ?nup=N: copy the finished card N times onto one A4 sheet, centred, with crop marks at every corner
 function nUp() {
   if (NUP < 2) return;
   document.body.classList.add('nup');
   const row = document.getElementById('sheetRow'), card = row.querySelector('.sheet');
   for (let i = 1; i < NUP; i++) row.appendChild(card.cloneNode(true));
-  for (let i = 1; i < NUP; i++) for (const top of [true, false]) {
-    const m = document.createElement('div'); m.className = 'cutmark';
-    m.style.left = `calc(${CW * i}mm - .1mm)`; m.style[top ? 'top' : 'bottom'] = '0';
-    row.appendChild(m);
+  const rowW = CW * NUP + GAP * (NUP - 1), x0 = (SHEET[0] - rowW) / 2, y0 = (SHEET[1] - CH) / 2;
+  row.style.left = x0 + 'mm'; row.style.top = y0 + 'mm';
+  const mark = (x, y, w, h) => { const m = document.createElement('div'); m.className = 'crop';
+    Object.assign(m.style, { left: x + 'mm', top: y + 'mm', width: w + 'mm', height: h + 'mm' }); document.body.appendChild(m); };
+  const L = 4, off = 1.5, t = .2;
+  for (let i = 0; i < NUP; i++) {
+    const cx = x0 + i * (CW + GAP);
+    for (const x of [cx, cx + CW]) for (const [y, dir] of [[y0, -1], [y0 + CH, 1]]) {
+      mark(x - t / 2, dir < 0 ? y - off - L : y + off, t, L);                    // vertical tick
+      const hx = x === cx ? x - off - L : x + off;                                // horizontal tick
+      if (x === cx ? i === 0 : i === NUP - 1) mark(hx, y - t / 2, L, t);
+    }
   }
 }
-// Names: use the legacy SINHA Samadi font when its file is present (fonts/local/), else keep Unicode text
+// Names: use the legacy SINHA Sithumina font when its file is present (fonts/local/), else keep Unicode text
 async function legacyNames() {
   try {
-    const f = new FontFace('SINHA Samadi', 'url(fonts/local/SinhaSamadi2012.ttf)');
+    const f = new FontFace('SINHA Sithumina', 'url(fonts/local/SinhaSithumina2012.ttf)');
     document.fonts.add(await f.load());
     document.querySelectorAll('.name[data-name]').forEach(el => { el.textContent = toFM(el.dataset.name); el.classList.add('legacy'); });
-  } catch (e) { console.warn('SINHA Samadi font not found - names stay in Abhaya Libre'); }
+  } catch (e) { console.warn('SINHA Sithumina font not found - names stay in Abhaya Libre'); }
 }
 legacyNames().then(() => document.fonts.ready).then(() => { autoFit(); nUp(); window.__ready = true; });
 </script>

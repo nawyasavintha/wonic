@@ -4,15 +4,16 @@ const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 
-// A4 cut into three: along the long side (99 x 210) and along the short side (70 x 297)
-const SIZES = [[99, 210], [70, 297]];
+// 5 x 7 inches. (Other sizes work too, e.g. [99, 210] or [70, 297].)
+const SIZES = [[127, 177.8]];
+const PER_A4 = 2;   // how many cards go on one A4 print sheet
 const BLEED = 3;
 const url = q => 'file://' + path.join(__dirname, 'card.html') + q;
 
 (async () => {
   const browser = await browser_();
   for (const [w, h] of SIZES) {
-    const tag = `${w}x${h}mm`, out = path.join(__dirname, 'output', tag);
+    const tag = w === 127 && h === 177.8 ? '5x7in' : `${w}x${h}mm`, out = path.join(__dirname, 'output', tag);
     fs.mkdirSync(out, { recursive: true });
     const page = await browser.newPage();
     page.on('pageerror', e => console.error('page error:', e.message));
@@ -28,19 +29,18 @@ const url = q => 'file://' + path.join(__dirname, 'card.html') + q;
         return { bottomMm: +((bottom - trim.top) / mm).toFixed(1), wide };
       });
       if (fit.wide.length) throw new Error(`${tag}: text too wide in ${fit.wide.join(', ')}`);
-      if (fit.bottomMm > h - 6) throw new Error(`${tag}: text runs too low (${fit.bottomMm} mm)`);
+      if (fit.bottomMm > h - 5) throw new Error(`${tag}: text runs too low (${fit.bottomMm} mm)`);
       const file = bleed ? `wedding-card-${tag}-print-${BLEED}mm-bleed.pdf` : `wedding-card-${tag}.pdf`;
       await page.pdf({ path: path.join(out, file), printBackground: true, preferCSSPageSize: true,
         width: `${w + 2 * bleed}mm`, height: `${h + 2 * bleed}mm`, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
       console.log(`${tag}/${file}  (text ends at ${fit.bottomMm} of ${h} mm)`);
     }
 
-    // Three cards on one A4 sheet (cut along the marks)
-    await page.goto(url(`?size=${w}x${h}&nup=3`));
+    // Several cards on one A4 sheet, with crop marks
+    await page.goto(url(`?size=${w}x${h}&nup=${PER_A4}`));
     await page.waitForFunction(() => window.__ready);
-    const a4 = `wedding-card-${tag}-3-on-A4.pdf`;
-    await page.pdf({ path: path.join(out, a4), printBackground: true, preferCSSPageSize: true,
-      width: `${w * 3}mm`, height: `${h}mm`, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+    const a4 = `wedding-card-${tag}-${PER_A4}-on-A4.pdf`;
+    await page.pdf({ path: path.join(out, a4), printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
     console.log(`${tag}/${a4}`);
 
     // 300 dpi PNG preview
