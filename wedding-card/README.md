@@ -18,17 +18,7 @@ Outputs in `output/`:
 
 | Text | Font |
 |---|---|
-| Names | UN-Abhaya Bold (Unicode version of FM Abhaya) |
-| Body text, date, time | UN-Malithi (Unicode version of FM Malithi) |
-| "ස්වස්ති සිද්ධම්" | UN-Arundathee |
-| Hotel name | EB Garamond (OFL, included) |
+| All Sinhala text | Abhaya Libre (Regular from the client's file `fonts/AbhayaLibre-Regular.ttf`; Medium–ExtraBold from Google Fonts) |
+| Hotel name, phone number | EB Garamond |
 
-The UN- fonts are by Pushpananda Ekanayake and are marked "free for personal
-non-commercial use". They are **not committed** to this repository. Put these files in
-`fonts/local/` (source: github.com/JakeLoganUK/Sinhala-Unicode-Fonts):
-
-- `UN-Malithi.ttf` (from `UN-Malithi-4.ttf`)
-- `UN-Abhaya-Bold.ttf` (from `UN-Abhaya-bold-2019-4-110.ttf`)
-- `UN-Arundathee.ttf`
-
-Without them the card falls back to the Google fonts Abhaya Libre / Noto Serif Sinhala.
+Both are licensed under the SIL Open Font License 1.1 (free for commercial printing).
