@@ -35,6 +35,8 @@
   .parents { font: 400 11.5pt/1.25 'Abhaya Libre', serif; color: var(--soft); margin-top: 2.2mm; }
   .label { font: 400 11pt/1.2 'Abhaya Libre', serif; color: var(--soft); }
   .name { font: 400 38pt/1.05 'Abhaya Libre', serif; font-synthesis: none; color: var(--ink); margin-top: .2mm; }
+  /* Names in SINHA Samadi 2012 (legacy FM-layout font): text is converted by fm-convert.js */
+  .name.legacy { font: 400 34pt/1.12 'SINHA Samadi', serif; margin-top: .4mm; }
   .rule { width: 82mm; height: 0; border-top: .35mm solid var(--rule); }
   .event { font: 500 12pt/1.3 'Abhaya Libre', serif; color: var(--soft); margin: .8mm 0 .9mm; }
   .date { font: 600 17pt/1.3 'Abhaya Libre', serif; color: var(--ink); margin: .6mm 0 .7mm; }
@@ -55,6 +57,7 @@
   <div id="trim"><div id="content"></div></div>
 </div>
 
+<script src="fm-convert.js"></script>
 <script>
 /* =========================================================================
    ✏️  EDIT THE CARD TEXT HERE
@@ -94,10 +97,10 @@ document.getElementById('content').innerHTML = `
   <svg id="couple" viewBox="0 0 200 250"></svg>
   <div class="parents">${esc(CARD.brideParents)}</div>
   <div class="label">${esc(CARD.brideLabel)}</div>
-  <div class="name">${esc(CARD.bride)}</div>
+  <div class="name" data-name="${esc(CARD.bride)}">${esc(CARD.bride)}</div>
   <div class="parents">${esc(CARD.groomParents)}</div>
   <div class="label">${esc(CARD.groomLabel)}</div>
-  <div class="name">${esc(CARD.groom)}</div>
+  <div class="name" data-name="${esc(CARD.groom)}">${esc(CARD.groom)}</div>
   <div class="event">${esc(CARD.event)}</div>
   <div class="rule"></div>
   <div class="date">${esc(CARD.date)}</div>
@@ -339,7 +342,15 @@ function autoFit() {
     while (el.scrollWidth > max && size > 6) { size -= .5; el.style.fontSize = size + 'px'; }
   });
 }
-document.fonts.ready.then(() => { autoFit(); window.__ready = true; });
+// Names: use the legacy SINHA Samadi font when its file is present (fonts/local/), else keep Unicode text
+async function legacyNames() {
+  try {
+    const f = new FontFace('SINHA Samadi', 'url(fonts/local/SinhaSamadi2012.ttf)');
+    document.fonts.add(await f.load());
+    document.querySelectorAll('.name[data-name]').forEach(el => { el.textContent = toFM(el.dataset.name); el.classList.add('legacy'); });
+  } catch (e) { console.warn('SINHA Samadi font not found - names stay in Abhaya Libre'); }
+}
+legacyNames().then(() => document.fonts.ready).then(() => { autoFit(); window.__ready = true; });
 </script>
 </body>
 </html>
