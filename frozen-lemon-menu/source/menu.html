@@ -83,6 +83,13 @@ body{background:#ddd;font-family:P;color:#1F3B27}
 .pz2 .it2{padding:2px 0}.pz2 .it2 .n{font-size:15px}.pz2 .it2 .d{font-size:10px;margin-top:0}.pz2 .it2 .p{font-size:15px}
 .pz2 .sec{margin-bottom:10px}.pz2 .sh{margin-bottom:0}.pz2 .sh h2{font-size:23px}
 .pz2 .sizes{margin:-6px 0 0}
+
+.p1 .cols{gap:22px}.p1 .cols .card{display:flex;flex-direction:column}
+.p1 .cols .it .n{font-size:15.5px}.p1 .cols .it .p{font-size:15.5px}
+.p1 .cols .sh h2{font-size:22px;letter-spacing:2px}
+
+.p1{top:232px}.p1 .sec{margin-bottom:30px}.p1 .card{padding:18px 20px 14px}
+.p1 .it{padding:8px 0}.p1 .sh{margin-bottom:12px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute">
  <defs>
@@ -126,20 +133,25 @@ const pages=[];
 
 // ---------- PAGE 1: soup, appetizers, pasta ----------
 pages.push(`${head('Taste the Freshness','FOOD MENU')}
-<div class="bd">
- <div class="sec card">${sec('SOUP','warm & comforting','slice')}
-  ${it('Soup of the Day',R(400),'Served with bread and butter')}</div>
- <div class="sec card y">${sec('APPETIZERS','to start','lemon')}
-  <div class="sub">GARLIC BREAD</div>
-  ${it('Classic',R(540),'','ind')}${it('With Cheese',R(840),'','ind')}
-  ${it('French Fries',R(560))}
-  ${it('Loaded Fries',R('1,250'),'Crispy fries loaded with chicken')}</div>
- <div class="sec card">${sec('PASTA','creamy & saucy','leaf')}
-  ${it('Mac &amp; Cheese',R(950),'Classic baked macaroni in rich cheese sauce')}
-  ${it('Alfredo',R('1,450'),'Chicken &amp; mushroom in creamy white sauce')}
-  ${it('Arrabbiata',R('1,450'),'Garlic, spicy tomato sauce &amp; basil leaves')}</div>
+<div class="bd p1">
+ <div class="cols">
+  <div class="sec card">${sec('SOUP','','slice')}
+   ${it('Egg &amp; Vegetable Soup',R(400))}${it('Chicken Soup',R(450))}</div>
+  <div class="sec card y">${sec('APPETIZERS','','lemon')}
+   ${it('French Fries',R(560))}${it('Chicken Loaded Fries',R('1,450'))}</div>
+ </div>
+ <div class="cols">
+  <div class="sec card y">${sec('SALAD','','leaf')}
+   ${it('Mix Vegetable Salad',R(750))}${it('Mix Chicken Salad',R(950))}</div>
+  <div class="sec card">${sec('BURGER','','slice')}
+   ${it('Chicken Burger Meal',R('1,450'),'Chicken burger, French fries &amp; a beverage')}</div>
+ </div>
+ <div class="sec card">${sec('PASTA','creamy &amp; saucy','leaf')}
+  ${it('Mac &amp; Cheese',R(950),'Classic macaroni in rich cheese sauce')}
+  ${it('Chicken Alfredo',R('1,450'),'Chicken in creamy white sauce')}
+  ${it('Chicken Arrabbiata',R('1,450'),'Chicken in spicy tomato-based sauce')}</div>
 </div>
-${deco('lemon',120,'right:30px;bottom:150px;transform:rotate(-15deg)')}${deco('leaf',60,'right:140px;bottom:156px;transform:rotate(40deg)')}
+${deco('lemon',110,'right:30px;bottom:150px;transform:rotate(-15deg)')}${deco('leaf',56,'right:132px;bottom:156px;transform:rotate(40deg)')}
 ${CONTACT}`);
 
 // ---------- PAGE 2: pizza ----------
