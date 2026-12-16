@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:500;src:url(fonts/Poppins-500.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(fonts/Poppins-600.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/Poppins-700.ttf)}
+@font-face{font-family:GV;src:url(fonts/GreatVibes.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0F2C19 url(bg.jpg) center/cover;animation:kb 20s linear both}
+@keyframes kb{from{background-size:118%}to{background-size:100%}}
+.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,38,22,.94) 0%,rgba(18,58,32,.86) 40%,rgba(10,30,18,.96) 100%)}
+.dots{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#F5C518 1.6px,transparent 1.8px);background-size:34px 34px}
+.glow{position:absolute;border-radius:50%;filter:blur(80px);background:#F5C518;opacity:.13;animation:gl 6s ease-in-out infinite alternate}
+@keyframes gl{to{translate:60px -40px;opacity:.2}}
+/* scenes */
+.scene{position:absolute;inset:0;opacity:0}
+@keyframes sIn{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+@keyframes sOut{from{opacity:1;translate:0 0}to{opacity:0;translate:-140px 0}}
+@keyframes sInR{from{opacity:0;translate:160px 0}to{opacity:1;translate:0 0}}
+/* header */
+.logo{position:absolute;top:34px;left:44px;width:116px;height:116px;border-radius:50%;overflow:hidden;border:4px solid #F5C518;background:#FAF5EA;box-shadow:0 8px 22px rgba(0,0,0,.4);z-index:5}
+.logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.13)}
+.hd{position:absolute;top:44px;left:186px;right:40px}
+.hd .s{font-family:GV;font-size:52px;color:#F5C518;line-height:1}
+.hd .t{font-weight:700;font-size:78px;line-height:1;letter-spacing:-1px;text-shadow:0 6px 18px rgba(0,0,0,.4)}
+/* list rows */
+.list{position:absolute;left:44px;right:44px}
+.colh{display:flex;justify-content:flex-end;gap:12px;margin:0 6px 10px}
+.colh span{width:150px;text-align:center;background:#F5C518;color:#173A21;font-weight:700;font-size:22px;border-radius:16px;padding:4px 0}
+.row{display:flex;align-items:center;background:rgba(255,248,231,.08);border:1.5px solid rgba(245,197,24,.28);border-radius:20px;
+ padding:12px 18px;margin-bottom:12px;backdrop-filter:blur(4px)}
+.row .n{flex:1;font-weight:600;font-size:31px;white-space:nowrap}
+.row .tg{display:inline-block;background:#F5C518;color:#173A21;font-weight:700;font-size:14px;letter-spacing:1px;padding:2px 9px;border-radius:9px;margin-left:10px;vertical-align:6px}
+.row .p{width:150px;text-align:center;font-weight:700;font-size:31px;color:#F5C518;margin-left:12px;white-space:nowrap}
+.row .p small{font-size:18px;color:rgba(255,248,231,.75);margin-right:4px}
+@keyframes rowIn{from{opacity:0;translate:-120px 0}to{opacity:1;translate:0 0}}
+@keyframes rowInR{from{opacity:0;translate:120px 0}to{opacity:1;translate:0 0}}
+@keyframes shimmer{0%,100%{color:#F5C518}50%{color:#FFF3B0;text-shadow:0 0 18px rgba(255,220,80,.8)}}
+/* chef card */
+.chef{position:absolute;left:44px;right:44px;display:flex;align-items:center;gap:20px;background:linear-gradient(135deg,#FFE066,#F5C518 60%,#E0A800);
+ color:#173A21;border-radius:24px;padding:16px 24px;box-shadow:0 0 50px rgba(245,197,24,.45),0 14px 30px rgba(0,0,0,.45)}
+.chef .rb{position:absolute;top:-18px;left:24px;background:#E8442E;color:#fff;font-weight:700;font-size:16px;letter-spacing:3px;padding:6px 16px;border-radius:14px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.chef .n{flex:1;font-weight:700;font-size:32px;line-height:1.1}
+.chef .n small{display:block;font-weight:600;font-size:17px;opacity:.8;margin-top:3px}
+.chef .p{font-weight:700;font-size:52px;white-space:nowrap}
+.chef .p small{font-size:22px;margin-right:6px;vertical-align:18px}
+@keyframes popIn{0%{opacity:0;scale:.3;rotate:-8deg}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes bob{50%{translate:0 -8px}}
+.pzimg{position:absolute;width:300px;right:-70px;top:-60px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));animation:spinIn 1.2s cubic-bezier(.2,1,.3,1) .1s both,rot 20s linear 1.3s infinite}
+@keyframes spinIn{from{rotate:-200deg;scale:.4;opacity:0}to{rotate:0deg;scale:1;opacity:1}}
+@keyframes rot{to{rotate:360deg}}
+.badge{display:inline-block;background:linear-gradient(180deg,#FFE066,#F5C518);color:#173A21;font-weight:700;font-size:20px;letter-spacing:3px;padding:7px 18px;border-radius:18px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+/* bottom CTA bar */
+.bar{position:absolute;left:40px;right:40px;bottom:36px;height:112px;display:flex;gap:16px;opacity:0}
+.wa{flex:1.35;border-radius:60px;background:#25D366;display:flex;align-items:center;gap:16px;padding:0 26px;box-shadow:0 14px 30px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.wa svg{width:62px;height:62px;flex:none}
+.wa .l{font-weight:600;font-size:21px;color:#0B3D1E;line-height:1.1}
+.wa .n{font-weight:700;font-size:40px;color:#fff;line-height:1.05;text-shadow:0 2px 6px rgba(0,0,0,.18)}
+.wa:after{content:"";position:absolute;top:0;bottom:0;width:130px;left:-200px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 2.2s ease-in-out 1s infinite}
+@keyframes shine{0%{translate:0 0}60%,100%{translate:1000px 0}}
+.dl{flex:.75;border-radius:60px;background:#FFF8E7;color:#173A21;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:23px;line-height:1.15;text-align:left;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.dl b{font-size:30px;color:#E8442E;display:block}
+.dl .sc{font-size:40px}
+@keyframes barIn{from{opacity:0;translate:0 200px}to{opacity:1;translate:0 0}}
+@keyframes barOut{to{opacity:0;translate:0 200px}}
+@keyframes wpulse{0%,100%{scale:1}8%{scale:1.05}16%{scale:1}}
+/* short eats */
+.se{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:160px}
+.se .a{font-family:GV;font-size:92px;color:#F5C518;line-height:1}
+.se .b{font-weight:700;font-size:118px;line-height:1;letter-spacing:-2px;text-shadow:0 10px 26px rgba(0,0,0,.45)}
+.se .c{font-weight:700;font-size:150px;line-height:1;color:#F5C518;letter-spacing:-3px;text-shadow:0 0 40px rgba(245,197,24,.5),0 10px 26px rgba(0,0,0,.45)}
+.se .d{margin-top:26px;font-weight:600;font-size:34px;color:rgba(255,248,231,.9)}
+.emo{position:absolute;font-size:96px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+@keyframes emoIn{0%{opacity:0;scale:0;rotate:-40deg}70%{scale:1.2}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes float{50%{translate:0 -18px;rotate:8deg}}
+@keyframes slamIn{0%{opacity:0;scale:2.4;filter:blur(10px)}100%{opacity:1;scale:1;filter:blur(0)}}
+@keyframes riseIn{from{opacity:0;translate:0 50px}to{opacity:1;translate:0 0}}
+/* end card */
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:96px;text-align:center}
+.end .lg{width:260px;height:260px;border-radius:50%;overflow:hidden;border:6px solid #F5C518;background:#FAF5EA;box-shadow:0 0 60px rgba(245,197,24,.45),0 14px 30px rgba(0,0,0,.5)}
+.end .lg img{width:100%;height:100%;object-fit:cover;transform:scale(1.13)}
+.end .h1{margin-top:26px;font-family:GV;font-size:76px;color:#F5C518;line-height:1}
+.end .h2{font-weight:700;font-size:96px;line-height:1.05;letter-spacing:-1px}
+.bigwa{margin-top:40px;width:960px;height:170px;border-radius:80px;background:#25D366;display:flex;align-items:center;gap:22px;padding:0 40px;position:relative;overflow:hidden;
+ box-shadow:0 0 0 8px rgba(37,211,102,.25),0 0 60px rgba(37,211,102,.55),0 16px 34px rgba(0,0,0,.5)}
+.bigwa svg{width:92px;height:92px;flex:none}
+.bigwa .l{font-weight:600;font-size:28px;color:#0B3D1E;text-align:left;line-height:1.1}
+.bigwa .n{font-weight:700;font-size:62px;color:#fff;line-height:1.05;text-shadow:0 3px 8px rgba(0,0,0,.2)}
+.bigwa:after{content:"";position:absolute;top:0;bottom:0;width:160px;left:-220px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 1.8s ease-in-out 16.6s infinite}
+.hand{position:absolute;font-size:84px;right:70px;bottom:-30px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+@keyframes tap{0%,100%{translate:0 0;scale:1}40%{translate:-12px -14px;scale:1}55%{translate:-12px -14px;scale:.86}70%{translate:0 0;scale:1}}
+.ripple{position:absolute;right:120px;top:40px;width:70px;height:70px;border-radius:50%;border:5px solid #fff;opacity:0}
+@keyframes rip{0%,50%{opacity:0;scale:.3}55%{opacity:.9}100%{opacity:0;scale:2.2}}
+.info{margin-top:36px;display:flex;gap:18px;justify-content:center}
+.info div{background:rgba(255,248,231,.1);border:2px solid rgba(245,197,24,.6);border-radius:22px;padding:16px 28px;font-weight:600;font-size:28px;line-height:1.25}
+.info b{color:#F5C518;display:block;font-size:36px}
+.offer{margin-top:34px;font-size:31px!important;background:#FFF8E7;color:#173A21;border-radius:22px;padding:12px 26px;font-weight:700;font-size:27px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.offer span{color:#E8442E}
+.spark{position:absolute;width:28px;height:28px;opacity:0;background:radial-gradient(circle,#fff 0 12%,rgba(255,230,120,.9) 22%,transparent 60%);
+ clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1.2}}
+.conf{position:absolute;width:20px;height:12px;border-radius:3px;opacity:0;animation:cf 2.4s ease-out both}
+@keyframes cf{0%{translate:0 0;opacity:1;rotate:0}100%{translate:var(--dx) var(--dy);opacity:0;rotate:720deg}}
+</style></head><body>
+<div class="stage">
+ <div class="glow" style="width:520px;height:520px;left:-150px;top:380px"></div>
+ <div class="glow" style="width:460px;height:460px;right:-140px;top:820px;animation-delay:-3s"></div>
+ <div class="dots"></div>
+ <div id="sp"></div>
+
+ <!-- SCENE A: PIZZA MENU 0 - 7.4s -->
+ <div class="scene" id="A" style="animation:sIn .5s ease-out 0s both, sOut .5s ease-in 7.0s forwards">
+  <div class="logo" style="animation:popIn .6s cubic-bezier(.3,1.7,.5,1) .15s both"><img src="logo.png"></div>
+  <div class="hd"><div class="s" style="animation:riseIn .6s ease-out .25s both">Hot from the oven</div>
+   <div class="t" style="animation:slamIn .5s cubic-bezier(.2,1.4,.4,1) .45s both">OUR PIZZAS</div></div>
+  <img class="pzimg" src="pz_sausage_cut.png" style="top:-90px;right:-90px;width:290px">
+  <div class="list" id="pz" style="top:228px"></div>
+  <div class="chef" style="top:956px;animation:popIn .7s cubic-bezier(.3,1.7,.5,1) 2.5s both, bob 2s ease-in-out 3.3s infinite">
+   <div class="rb">★ CHEF'S SPECIAL</div>
+   <div class="n">Frozen Special Meat Lovers<small>Sausage · Chicken · Prawns · Cuttlefish</small></div>
+   <div class="p"><small>14" Rs.</small>2,680</div></div>
+ </div>
+
+ <!-- SCENE B: BASMATI FRIED RICE 7.4 - 12.6s -->
+ <div class="scene" id="B" style="animation:sInR .55s cubic-bezier(.2,1,.3,1) 7.35s both, sOut .5s ease-in 12.3s forwards">
+  <div class="logo"><img src="logo.png"></div>
+  <div class="hd"><div class="s" style="animation:riseIn .6s ease-out 7.6s both">Wok-tossed goodness</div>
+   <div class="t" style="animation:slamIn .5s cubic-bezier(.2,1.4,.4,1) 7.8s both;font-size:70px">FRIED RICE</div></div>
+  <div style="position:absolute;top:250px;left:44px;animation:popIn .5s cubic-bezier(.3,1.7,.5,1) 8.1s both"><span class="badge">★ PREMIUM BASMATI RICE</span></div>
+  <div class="list" id="rc" style="top:322px"></div>
+ </div>
+
+ <!-- SCENE C: SHORT EATS 12.6 - 15.6s -->
+ <div class="scene" id="C" style="animation:sIn .4s ease-out 12.6s both, sOut .45s ease-in 15.3s forwards">
+  <div class="se">
+   <div class="a" style="animation:riseIn .5s ease-out 12.75s both">and yes...</div>
+   <div class="b" style="animation:slamIn .45s cubic-bezier(.2,1.4,.4,1) 13.0s both">WE HAVE</div>
+   <div class="c" style="animation:slamIn .5s cubic-bezier(.2,1.6,.4,1) 13.35s both">SHORT EATS</div>
+   <div class="b" style="animation:slamIn .45s cubic-bezier(.2,1.4,.4,1) 13.75s both;font-size:96px">TOO!</div>
+   <div class="d" style="animation:riseIn .5s ease-out 14.15s both">Fresh &amp; tasty, every day 😋</div>
+  </div>
+  <div id="emo"></div>
+ </div>
+
+ <!-- SCENE D: END CARD 15.6 - 20s -->
+ <div class="scene" id="D" style="animation:sIn .5s ease-out 15.6s both">
+  <div class="end">
+   <div class="lg" style="animation:popIn .7s cubic-bezier(.3,1.7,.5,1) 15.75s both"><img src="logo.png"></div>
+   <div class="h1" style="animation:riseIn .5s ease-out 16.1s both">Hungry?</div>
+   <div class="h2" style="animation:slamIn .5s cubic-bezier(.2,1.4,.4,1) 16.3s both">ORDER NOW!</div>
+   <div class="bigwa" style="animation:popIn .6s cubic-bezier(.3,1.6,.5,1) 16.6s both, wpulse 1.3s ease-in-out 17.4s infinite">
+    <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#fff"/><path fill="#25D366" d="M16 5.5a10.4 10.4 0 0 0-9 15.6L5.6 26.5l5.5-1.4A10.4 10.4 0 1 0 16 5.5zm0 19a8.6 8.6 0 0 1-4.4-1.2l-.3-.2-3.3.9.9-3.2-.2-.3A8.6 8.6 0 1 1 16 24.5zm4.7-6.4c-.3-.1-1.5-.8-1.8-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a7 7 0 0 1-3.5-3c-.3-.5.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.3-.5-.4z"/></svg>
+    <div><div class="l">Tap to order on WhatsApp</div><div class="n">077 629 8449</div></div>
+    <div class="ripple" style="animation:rip 1.3s ease-out 17.4s infinite"></div>
+    <div class="hand" style="animation:riseIn .4s ease-out 17.0s both, tap 1.3s ease-in-out 17.4s infinite">👆</div>
+   </div>
+   <div class="info">
+    <div style="animation:riseIn .5s ease-out 17.1s both">🛵 FREE delivery<b>within 3km</b></div>
+    <div style="animation:riseIn .5s ease-out 17.3s both">⏰ Open daily<b>6:30 AM – 9:30 PM</b></div>
+   </div>
+   <div class="offer" style="animation:popIn .6s cubic-bezier(.3,1.7,.5,1) 17.7s both, wpulse 2s ease-in-out 18.6s infinite">🍕 2 Large Pizzas <span>Rs. 2,500</span> · 12 PM – 8 PM · till Dec 24</div>
+   <div style="margin-top:30px;font-weight:600;font-size:26px;color:rgba(255,248,231,.85);animation:riseIn .5s ease-out 18.0s both">📍 Near Dissanayake Garden, Rathnapura Rd, Udagama, Embilipitiya</div>
+  </div>
+  <div id="cf"></div>
+ </div>
+
+ <!-- persistent order bar for scenes A-C -->
+ <div class="bar" style="animation:barIn .6s cubic-bezier(.3,1.4,.5,1) .9s both, barOut .4s ease-in 15.3s forwards">
+  <div class="wa" style="animation:wpulse 2.4s ease-in-out 3s infinite">
+   <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#fff"/><path fill="#25D366" d="M16 5.5a10.4 10.4 0 0 0-9 15.6L5.6 26.5l5.5-1.4A10.4 10.4 0 1 0 16 5.5zm0 19a8.6 8.6 0 0 1-4.4-1.2l-.3-.2-3.3.9.9-3.2-.2-.3A8.6 8.6 0 1 1 16 24.5zm4.7-6.4c-.3-.1-1.5-.8-1.8-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a7 7 0 0 1-3.5-3c-.3-.5.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.3-.5-.4z"/></svg>
+   <div><div class="l">Order on WhatsApp</div><div class="n">077 629 8449</div></div>
+  </div>
+  <div class="dl"><span class="sc">🛵</span><div><b>FREE</b>delivery · 3km</div></div>
+ </div>
+</div>
+<script>
+const R=x=>'<small>Rs.</small>'+x;
+const PZ=[['Classic Margherita','1,100','1,630'],['Sausage Delight','1,410','1,780'],['Deviled Chicken','1,499','1,890'],
+['Double Chicken &amp; Cheese','1,600','1,999'],['Hot &amp; Spicy Chicken','1,499','1,890'],['BBQ Chicken','1,790','2,290','NEW'],['Honey Glazed Chicken','1,790','2,290','NEW']];
+let h='<div class="colh" style="animation:riseIn .4s ease-out .7s both"><span>8"</span><span>14"</span></div>';
+PZ.forEach((r,i)=>{const d=0.85+i*0.2;
+ h+=`<div class="row" style="padding:15px 20px;margin-bottom:13px;animation:${i%2?'rowInR':'rowIn'} .5s cubic-bezier(.2,1.2,.4,1) ${d}s both">
+ <div class="n" style="font-size:32px">${r[0]}${r[3]?`<span class="tg">${r[3]}</span>`:''}</div>
+ <div class="p" style="font-size:32px;animation:shimmer 1.2s ease-in-out ${3.2+i*0.25}s 2">${R(r[1])}</div><div class="p" style="font-size:32px;animation:shimmer 1.2s ease-in-out ${3.3+i*0.25}s 2">${R(r[2])}</div></div>`});
+document.getElementById('pz').innerHTML=h;
+const RC=[['Egg Fried Rice','750','950'],['Chicken Fried Rice','950','1,450'],['Mix Chicken Fried Rice','1,200','1,650'],
+['Thai Chicken Rice','1,150','1,650'],['Thai Mix Rice','1,400','1,850'],['Nasi Goreng (Mix)','1,400','1,850']];
+h='<div class="colh" style="animation:riseIn .4s ease-out 8.2s both"><span style="width:170px">Medium</span><span style="width:170px">Large</span></div>';
+RC.forEach((r,i)=>{const d=8.35+i*0.2;
+ h+=`<div class="row" style="padding:24px 22px;margin-bottom:18px;animation:${i%2?'rowInR':'rowIn'} .5s cubic-bezier(.2,1.2,.4,1) ${d}s both">
+ <div class="n" style="font-size:34px">${r[0]}</div><div class="p" style="width:170px;font-size:34px;animation:shimmer 1.2s ease-in-out ${10.2+i*0.2}s 2">${R(r[1])}</div><div class="p" style="width:170px;font-size:34px;animation:shimmer 1.2s ease-in-out ${10.3+i*0.2}s 2">${R(r[2])}</div></div>`});
+document.getElementById('rc').innerHTML=h;
+// short-eats icons
+const E=[['🥐',120,120,12.9],['🥟',492,90,13.05],['🌭',860,120,13.2],['🥪',120,930,13.5],['🍩',492,960,13.65],['🧁',860,930,13.8]];
+document.getElementById('emo').innerHTML=E.map(([e,x,y,d],i)=>`<div class="emo" style="left:${x}px;top:${y}px;animation:emoIn .5s cubic-bezier(.3,1.7,.5,1) ${d}s both, float ${1.6+i*.2}s ease-in-out ${d+.5}s infinite">${e}</div>`).join('');
+// sparkles
+document.getElementById('sp').innerHTML=[[120,300,.3],[980,260,1.1],[520,180,2.0],[60,900,2.7],[1010,780,3.5],[880,140,4.2],[300,1050,5.0],[700,980,5.8]]
+ .map(([x,y,d])=>`<i class="spark" style="left:${x}px;top:${y}px;animation-delay:${d}s"></i>`).join('');
+// end confetti burst
+const C=['#F5C518','#FF3B30','#FFFFFF','#25D366','#FFE066'];let c='';
+for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,r=300+Math.random()*420;
+ c+=`<i class="conf" style="left:540px;top:330px;background:${C[i%5]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r*0.8+200}px;animation-delay:${16.0+Math.random()*0.1}s"></i>`;}
+document.getElementById('cf').innerHTML=c;
+</script>
+</body></html>
