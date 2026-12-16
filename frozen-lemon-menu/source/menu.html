@@ -96,6 +96,25 @@ body{background:#ddd;font-family:P;color:#1F3B27}
 .pz3 .sec{margin-bottom:22px}.pz3 .sh{margin-bottom:6px}.pz3 .sizes{margin:-2px 0 2px}
 .chef .it2{align-items:center}.chef .n{font-size:19px!important}
 .chef .big{font-weight:700;font-size:30px;color:#1F3B27;background:#F5C518;border-radius:14px;padding:4px 16px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+
+.chefx{position:relative;margin-top:30px;background:linear-gradient(135deg,#24563A 0%,#1F4A2C 55%,#173A22 100%);border:2px solid #F5C518;
+ border-radius:20px;padding:34px 28px 24px 28px;display:flex;align-items:center;gap:22px;color:#FFF8E7;
+ box-shadow:0 10px 26px rgba(31,74,44,.28),inset 0 0 0 5px rgba(245,197,24,.12)}
+.chefx:before{content:"";position:absolute;inset:0;border-radius:18px;opacity:.12;
+ background-image:radial-gradient(#F5C518 1.3px,transparent 1.5px);background-size:18px 18px}
+.chefx .rib{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#FFE066,#F5C518);color:#1F3B27;
+ font-weight:700;font-size:14px;letter-spacing:3px;padding:7px 22px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.chefx .cl{flex:1;position:relative}
+.chefx .cn{font-weight:700;font-size:23px;line-height:1.15}
+.chefx .cd{font-size:11.5px;color:rgba(255,248,231,.75);margin:5px 0 10px}
+.chefx .chips span{display:inline-block;border:1.5px solid rgba(245,197,24,.75);color:#FFE7A0;font-weight:600;font-size:11.5px;
+ padding:3px 11px;border-radius:14px;margin:0 6px 4px 0}
+.chefx .cp{position:relative;text-align:center;background:#FFF8E7;border-radius:16px;padding:8px 18px 10px;min-width:150px;
+ box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.chefx .sz{font-weight:700;font-size:11px;letter-spacing:2px;color:#8A7A3A;border-bottom:1.5px dashed rgba(31,74,44,.25);padding-bottom:4px;margin-bottom:2px}
+.chefx .pr{font-weight:700;font-size:38px;color:#1F4A2C;line-height:1.1;white-space:nowrap}
+.chefx .pr small{font-size:16px;margin-right:4px;vertical-align:14px}
+.chefx .cs1{position:absolute;width:62px;height:62px;right:-20px;bottom:-24px;transform:rotate(18deg)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute">
  <defs>
@@ -173,10 +192,16 @@ pages.push(`${head('Hot from the Oven','PIZZA')}
  <div class="sec card">${sec('OUR PIZZAS','hot &amp; cheesy','slice')}
   <div class="sizes"><span>8″</span><span>14″</span></div>
   ${S.map(r=>it2(r[0],r[1],R(r[2]),R(r[3]),r[4])).join('')}</div>
- <div class="sec card y chef">${sec('CHEF\'S SPECIAL','','lemon')}
-  <div class="it2"><div class="nm"><span class="n">Frozen Special Meat Lovers</span>
-   <span class="d">Home-made tomato sauce, mozzarella, sausage, chicken, prawns &amp; cuttlefish</span></div>
-   <div style="text-align:center"><div style="font-weight:700;font-size:12px;color:#8A7A3A;letter-spacing:1px;margin-bottom:2px">14″</div><div class="big">Rs. 2,680</div></div></div></div>
+ <div class="chefx">
+  <div class="rib">★ CHEF'S SPECIAL ★</div>
+  <div class="cl">
+   <div class="cn">Frozen Special Meat Lovers</div>
+   <div class="cd">Loaded with our finest toppings on home-made tomato sauce &amp; mozzarella</div>
+   <div class="chips"><span>Sausage</span><span>Chicken</span><span>Prawns</span><span>Cuttlefish</span></div>
+  </div>
+  <div class="cp"><div class="sz">14″ LARGE</div><div class="pr"><small>Rs.</small>2,680</div></div>
+  <svg class="cs1"><use href="#lemon"/></svg>
+ </div>
 </div>${CONTACT}`);
 
 // ---------- PAGE 3: rice & side dishes ----------
