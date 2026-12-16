@@ -31,7 +31,7 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
  padding:8px 22px;border-radius:30px;font-weight:600;font-size:28px}
 .plus{position:absolute;left:50%;top:560px;transform:translateX(-50%);z-index:2;width:84px;height:84px;border-radius:50%;
  background:#F5C518;color:#173A21;font-weight:700;font-size:64px;line-height:84px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.price{position:absolute;top:858px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:30px}
+.price{position:absolute;top:856px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:30px}
 .was{position:relative;text-align:center}
 .was small{display:block;font-weight:500;font-size:22px;letter-spacing:3px;color:rgba(255,248,231,.7);margin-bottom:-6px}
 .was .old{position:relative;display:inline-block;font-weight:700;font-size:78px;letter-spacing:-1px;color:rgba(255,248,231,.88)}
@@ -45,10 +45,10 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
 .stamp{position:absolute;top:-26px;right:-34px;background:#E8442E;color:#fff;font-weight:700;font-size:21px;line-height:1.05;
  text-align:center;padding:12px 12px;border-radius:50%;width:104px;height:104px;display:flex;align-items:center;justify-content:center;
  transform:rotate(14deg);box-shadow:0 8px 18px rgba(0,0,0,.45);border:3px dashed rgba(255,255,255,.7)}
-.until{position:absolute;top:1022px;left:0;right:0;text-align:center;font-weight:600;font-size:30px}
+.until{position:absolute;top:1036px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;font-weight:600;font-size:27px}
 .until b{color:#F5C518}
-.photos{position:absolute;top:1072px;left:52px;right:52px;display:flex;gap:16px;align-items:center}
-.photos img{width:112px;height:112px;object-fit:cover;border-radius:22px;border:4px solid rgba(255,248,231,.9);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.photos{position:absolute;top:1098px;left:52px;right:52px;display:flex;gap:16px;align-items:center}
+.photos img{width:100px;height:100px;object-fit:cover;border-radius:22px;border:4px solid rgba(255,248,231,.9);box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .photos img:nth-child(odd){transform:rotate(-3deg)} .photos img:nth-child(even){transform:rotate(3deg)}
 .photos .txt{margin-left:8px;white-space:nowrap;font-weight:600;font-size:27px;line-height:1.25}
 .photos .txt span{display:block}
@@ -137,6 +137,14 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
 .ring.b{border-color:rgba(255,255,255,.7);animation-delay:8.32s}
 .conf{position:absolute;width:20px;height:12px;border-radius:3px;opacity:0;z-index:1;animation:cf 3s ease-out infinite}
 @keyframes cf{0%{translate:0 0;opacity:1;rotate:0deg}16%{opacity:1}24%{translate:var(--dx) var(--dy);opacity:0;rotate:300deg}100%{opacity:0}}
+
+.otime{display:inline-flex;align-items:center;gap:9px;background:#123A1F;border:3px solid #F5C518;border-radius:30px;padding:5px 18px 5px 12px;
+ box-shadow:0 0 18px rgba(245,197,24,.55),0 6px 14px rgba(0,0,0,.4);animation:otin .6s cubic-bezier(.3,1.8,.5,1) 5.75s both, otpulse 3s ease-out 9.0s infinite}
+.otime i{font-style:normal;font-size:26px}
+.otime small{font-weight:700;font-size:13px;letter-spacing:2px;color:rgba(255,248,231,.85);line-height:1}
+.otime strong{font-weight:700;font-size:30px;color:#F5C518;letter-spacing:.5px;white-space:nowrap}
+@keyframes otin{from{scale:0;opacity:0;rotate:-10deg}to{scale:1;opacity:1;rotate:0deg}}
+@keyframes otpulse{0%,100%{scale:1}5%{scale:1.13}10%{scale:.97}15%{scale:1.03}20%{scale:1}}
 </style>
 </head><body>
 <div class="post">
@@ -166,7 +174,7 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
   <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#F5C518" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
   <div class="now"><small>OUR PRICE</small><b>Rs. 2,500</b><div class="stamp">SAVE<br>Rs.1,170</div></div>
  </div>
- <div class="until">🔥 Hurry! Offer valid <b>only until December 24th</b></div>
+ <div class="until"><span class="ut">🔥 Hurry! Valid <b>only until Dec 24th</b></span><span class="otime"><i>⏰</i><small>OFFER TIME</small><strong>12 PM – 8 PM</strong></span></div>
 
  <div class="photos">
   <img src="p1.jpg"><img src="p2.jpg"><img src="p3.jpg"><img src="p4.jpg">
