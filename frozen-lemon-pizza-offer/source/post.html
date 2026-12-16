@@ -31,14 +31,21 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
  padding:8px 22px;border-radius:30px;font-weight:600;font-size:28px}
 .plus{position:absolute;left:50%;top:560px;transform:translateX(-50%);z-index:2;width:84px;height:84px;border-radius:50%;
  background:#F5C518;color:#173A21;font-weight:700;font-size:64px;line-height:84px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.price{position:absolute;top:860px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:26px}
-.now{background:#F5C518;color:#173A21;border-radius:26px;padding:6px 36px 10px;box-shadow:0 14px 34px rgba(0,0,0,.4);transform:rotate(-2deg)}
-.now small{display:block;font-weight:600;font-size:24px;letter-spacing:2px;margin-bottom:-10px}
-.now b{font-weight:700;font-size:82px;letter-spacing:-2px}
-.was{text-align:left}
-.was .old{font-weight:600;font-size:40px;color:rgba(255,248,231,.75);text-decoration:line-through;text-decoration-color:#FF5A4E;text-decoration-thickness:5px}
-.was .save{margin-top:6px;background:#E8442E;color:#fff;font-weight:700;font-size:26px;padding:6px 16px;border-radius:12px;display:inline-block}
-.until{position:absolute;top:1018px;left:0;right:0;text-align:center;font-weight:600;font-size:30px}
+.price{position:absolute;top:858px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:30px}
+.was{position:relative;text-align:center}
+.was small{display:block;font-weight:500;font-size:22px;letter-spacing:3px;color:rgba(255,248,231,.7);margin-bottom:-6px}
+.was .old{position:relative;display:inline-block;font-weight:700;font-size:78px;letter-spacing:-1px;color:rgba(255,248,231,.88)}
+.was .old:after{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:9px;border-radius:6px;background:#FF3B30;
+ transform:rotate(-12deg);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.arrow{width:62px;height:62px;flex:none}
+.now{position:relative;background:linear-gradient(160deg,#FFE066 0%,#F5C518 55%,#E0A800 100%);color:#123A1F;border-radius:28px;
+ padding:10px 40px 14px;box-shadow:0 0 0 4px rgba(245,197,24,.25),0 0 50px rgba(245,197,24,.45),0 16px 34px rgba(0,0,0,.45)}
+.now small{display:block;font-weight:700;font-size:24px;letter-spacing:4px;margin-bottom:-12px}
+.now b{font-weight:700;font-size:104px;letter-spacing:-3px;line-height:1.1}
+.stamp{position:absolute;top:-26px;right:-34px;background:#E8442E;color:#fff;font-weight:700;font-size:21px;line-height:1.05;
+ text-align:center;padding:12px 12px;border-radius:50%;width:104px;height:104px;display:flex;align-items:center;justify-content:center;
+ transform:rotate(14deg);box-shadow:0 8px 18px rgba(0,0,0,.45);border:3px dashed rgba(255,255,255,.7)}
+.until{position:absolute;top:1022px;left:0;right:0;text-align:center;font-weight:600;font-size:30px}
 .until b{color:#F5C518}
 .photos{position:absolute;top:1072px;left:52px;right:52px;display:flex;gap:16px;align-items:center}
 .photos img{width:112px;height:112px;object-fit:cover;border-radius:22px;border:4px solid rgba(255,248,231,.9);box-shadow:0 8px 18px rgba(0,0,0,.4)}
@@ -73,9 +80,10 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
  </div>
  <div class="plus">+</div>
 
- <div class="price">
-  <div class="now"><small>BOTH FOR ONLY</small><b>Rs. 2,500</b></div>
-  <div class="was"><div class="old">Rs. 3,670</div><div class="save">SAVE Rs. 1,170</div></div>
+  <div class="price">
+  <div class="was"><small>NORMAL PRICE</small><div class="old">Rs. 3,670</div></div>
+  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#F5C518" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+  <div class="now"><small>OUR PRICE</small><b>Rs. 2,500</b><div class="stamp">SAVE<br>Rs.1,170</div></div>
  </div>
  <div class="until">🔥 Hurry! Offer valid <b>only until December 24th</b></div>
 
