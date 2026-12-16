@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:500;src:url(fonts/Poppins-500.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(fonts/Poppins-600.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/Poppins-700.ttf)}
+@font-face{font-family:GV;src:url(fonts/GreatVibes.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
+.post{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0F2C19 url(bg.jpg) center/cover}
+.post:before{content:"";position:absolute;inset:0;background:
+ linear-gradient(180deg,rgba(12,38,22,.93) 0%,rgba(18,58,32,.80) 30%,rgba(16,48,28,.72) 55%,rgba(10,30,18,.95) 100%)}
+.post>*{z-index:1}
+.dots{position:absolute;inset:0;opacity:.035;
+ background-image:radial-gradient(#F5C518 1.6px,transparent 1.8px);background-size:34px 34px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px)}
+.top{position:absolute;top:40px;left:52px;right:52px;display:flex;align-items:center;justify-content:space-between}
+.logo{width:150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid #F5C518;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#FAF5EA}
+.logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.13)}
+.tag{background:#F5C518;color:#173A21;font-weight:700;font-size:26px;letter-spacing:3px;padding:14px 26px;border-radius:40px;
+ box-shadow:0 8px 22px rgba(0,0,0,.3);transform:rotate(3deg)}
+.head{position:absolute;top:200px;left:0;right:0;text-align:center}
+.script{font-family:GV;font-size:74px;color:#F5C518;line-height:1;margin-bottom:-6px}
+.big{font-weight:700;font-size:118px;line-height:1.02;letter-spacing:-2px;text-shadow:0 8px 24px rgba(0,0,0,.35)}
+.big span{color:#F5C518}
+.pizzas{position:absolute;top:400px;left:20px;right:20px;display:flex;justify-content:center;gap:0;align-items:flex-start}
+.pz{width:500px;text-align:center;position:relative}
+.pz img{width:390px;height:auto;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6)) drop-shadow(0 6px 8px rgba(0,0,0,.4));transform:rotate(-8deg)}
+.pz.r img{transform:rotate(10deg)}
+.pz .name{margin-top:-6px;backdrop-filter:blur(6px);display:inline-block;background:rgba(255,248,231,.12);border:2px solid rgba(245,197,24,.7);
+ padding:8px 22px;border-radius:30px;font-weight:600;font-size:28px}
+.plus{position:absolute;left:50%;top:560px;transform:translateX(-50%);z-index:2;width:84px;height:84px;border-radius:50%;
+ background:#F5C518;color:#173A21;font-weight:700;font-size:64px;line-height:84px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.price{position:absolute;top:858px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:30px}
+.was{position:relative;text-align:center}
+.was small{display:block;font-weight:500;font-size:22px;letter-spacing:3px;color:rgba(255,248,231,.7);margin-bottom:-6px}
+.was .old{position:relative;display:inline-block;font-weight:700;font-size:78px;letter-spacing:-1px;color:rgba(255,248,231,.88)}
+.was .old:after{content:"";position:absolute;left:-10px;right:-10px;top:52%;height:9px;border-radius:6px;background:#FF3B30;
+ transform:rotate(-12deg);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.arrow{width:62px;height:62px;flex:none}
+.now{position:relative;background:linear-gradient(160deg,#FFE066 0%,#F5C518 55%,#E0A800 100%);color:#123A1F;border-radius:28px;
+ padding:10px 40px 14px;box-shadow:0 0 0 4px rgba(245,197,24,.25),0 0 50px rgba(245,197,24,.45),0 16px 34px rgba(0,0,0,.45)}
+.now small{display:block;font-weight:700;font-size:24px;letter-spacing:4px;margin-bottom:-12px}
+.now b{font-weight:700;font-size:104px;letter-spacing:-3px;line-height:1.1}
+.stamp{position:absolute;top:-26px;right:-34px;background:#E8442E;color:#fff;font-weight:700;font-size:21px;line-height:1.05;
+ text-align:center;padding:12px 12px;border-radius:50%;width:104px;height:104px;display:flex;align-items:center;justify-content:center;
+ transform:rotate(14deg);box-shadow:0 8px 18px rgba(0,0,0,.45);border:3px dashed rgba(255,255,255,.7)}
+.until{position:absolute;top:1022px;left:0;right:0;text-align:center;font-weight:600;font-size:30px}
+.until b{color:#F5C518}
+.photos{position:absolute;top:1072px;left:52px;right:52px;display:flex;gap:16px;align-items:center}
+.photos img{width:112px;height:112px;object-fit:cover;border-radius:22px;border:4px solid rgba(255,248,231,.9);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.photos img:nth-child(odd){transform:rotate(-3deg)} .photos img:nth-child(even){transform:rotate(3deg)}
+.photos .txt{margin-left:8px;white-space:nowrap;font-weight:600;font-size:27px;line-height:1.25}
+.photos .txt span{display:block}
+.photos .txt .hrs{color:#F5C518;font-size:24px;font-weight:600;margin-top:2px}
+.photos .txt .sub{color:rgba(255,248,231,.8);font-size:20px;font-weight:500}
+.cta{position:absolute;bottom:40px;left:52px;right:52px;height:108px;border-radius:60px;background:#25D366;
+ display:flex;align-items:center;padding:0 34px;gap:22px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.cta svg{width:66px;height:66px;flex:none}
+.cta .l{font-weight:500;font-size:24px;color:#0B3D1E;line-height:1.1}
+.cta .n{font-weight:700;font-size:46px;color:#fff;letter-spacing:1px;line-height:1.05;text-shadow:0 2px 6px rgba(0,0,0,.18)}
+.cta .del{margin-left:auto;text-align:right;font-weight:700;font-size:25px;color:#0B3D1E;line-height:1.15}
+</style>
+<style>
+/* ---------- motion graphics timeline (seeked frame-by-frame by the renderer) ---------- */
+.post:before{animation:none}
+.post{animation:kb 10s linear both}
+@keyframes kb{from{background-size:112%}to{background-size:100%}}
+.blob{animation:blobin 1.2s ease-out both, blobfl 5s ease-in-out 1.2s infinite alternate}
+@keyframes blobin{from{opacity:0}} @keyframes blobfl{to{translate:40px -30px}}
+.logo{animation:pop .7s cubic-bezier(.34,1.7,.5,1) .25s both}
+@keyframes pop{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+.tag{animation:swing .8s cubic-bezier(.34,1.5,.5,1) .5s both, wiggle 2.4s ease-in-out 3s infinite}
+@keyframes swing{from{translate:420px 0;rotate:25deg;opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
+@keyframes wiggle{0%,80%,100%{rotate:0deg}85%{rotate:-6deg}90%{rotate:5deg}95%{rotate:-3deg}}
+.script{animation:rise .7s ease-out .75s both}
+@keyframes rise{from{translate:0 40px;opacity:0;filter:blur(6px)}to{translate:0 0;opacity:1;filter:blur(0)}}
+.big{animation:slam .55s cubic-bezier(.2,1.4,.4,1) 1.0s both}
+@keyframes slam{0%{scale:2.2;opacity:0;filter:blur(10px)}100%{scale:1;opacity:1;filter:blur(0)}}
+.pz{animation:pzin 1s cubic-bezier(.2,1.1,.3,1) 1.5s both}
+.pz.r{animation-name:pzinr;animation-delay:1.75s}
+@keyframes pzin{from{translate:-700px 0;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes pzinr{from{translate:700px 0;opacity:0}to{translate:0 0;opacity:1}}
+.pz img{animation:spin 1s cubic-bezier(.2,1,.3,1) 1.5s both, float 3s ease-in-out 2.8s infinite alternate}
+.pz.r img{animation:spinr 1s cubic-bezier(.2,1,.3,1) 1.75s both, float 3s ease-in-out 3.3s infinite alternate}
+@keyframes spin{from{rotate:-300deg}to{rotate:0deg}} @keyframes spinr{from{rotate:300deg}to{rotate:0deg}}
+@keyframes float{from{translate:0 0}to{translate:0 -12px}}
+.pz .name{animation:rise .6s ease-out 2.6s both}
+.pz.r .name{animation-delay:2.75s}
+.plus{animation:pop .6s cubic-bezier(.34,1.8,.5,1) 2.35s both}
+.was{animation:rise .6s ease-out 3.1s both}
+.was .old:after{animation:slash .35s ease-in 3.6s both}
+@keyframes slash{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.arrow{animation:arr .5s ease-out 3.95s both, nudge 1s ease-in-out 4.6s infinite}
+@keyframes arr{from{translate:-40px 0;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes nudge{50%{translate:10px 0}}
+.now{animation:ticket .75s cubic-bezier(.3,1.7,.5,1) 4.2s both, glow 1.6s ease-in-out 5.2s infinite}
+@keyframes ticket{from{scale:.2;opacity:0;rotate:-12deg}to{scale:1;opacity:1;rotate:0deg}}
+@keyframes glow{50%{scale:1.04;box-shadow:0 0 0 6px rgba(245,197,24,.35),0 0 80px rgba(245,197,24,.7),0 16px 34px rgba(0,0,0,.45)}}
+.stamp{animation:stamp .4s cubic-bezier(.5,0,.6,1.4) 4.85s both}
+@keyframes stamp{from{scale:3;opacity:0}to{scale:1;opacity:1}}
+.until{animation:rise .6s ease-out 5.4s both}
+.photos img{animation:card .55s cubic-bezier(.3,1.5,.5,1) both}
+.photos img:nth-child(1){animation-delay:5.9s}.photos img:nth-child(2){animation-delay:6.05s}
+.photos img:nth-child(3){animation-delay:6.2s}.photos img:nth-child(4){animation-delay:6.35s}
+@keyframes card{from{translate:0 120px;opacity:0;scale:.6}to{translate:0 0;opacity:1;scale:1}}
+.photos .txt{animation:fromr .6s ease-out 6.6s both}
+@keyframes fromr{from{translate:60px 0;opacity:0}to{translate:0 0;opacity:1}}
+.cta{animation:ctain .7s cubic-bezier(.3,1.4,.5,1) 7.0s both, ctapulse 1.4s ease-in-out 8s infinite;overflow:hidden}
+@keyframes ctain{from{translate:0 220px}to{translate:0 0}}
+@keyframes ctapulse{50%{scale:1.03}}
+.cta:after{content:"";position:absolute;top:0;bottom:0;width:140px;left:-200px;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 2s ease-in-out 7.8s infinite}
+@keyframes shine{0%{translate:0 0}60%,100%{translate:1300px 0}}
+.spark{position:absolute;width:26px;height:26px;opacity:0;z-index:3;
+ background:radial-gradient(circle,#fff 0 12%,rgba(255,230,120,.9) 22%,transparent 60%);
+ clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1.2}}
+</style>
+</head><body>
+<div class="post">
+ <div class="blob" style="width:520px;height:520px;background:#F5C518;opacity:.16;left:-160px;top:520px"></div>
+ <div class="blob" style="width:480px;height:480px;background:#F5C518;opacity:.13;right:-150px;top:420px"></div>
+ <div class="dots"></div><i class="spark" style="left:560px;top:330px;animation-delay:1.60s"></i><i class="spark" style="left:970px;top:280px;animation-delay:2.10s"></i><i class="spark" style="left:140px;top:400px;animation-delay:2.60s"></i><i class="spark" style="left:1000px;top:880px;animation-delay:4.60s"></i><i class="spark" style="left:520px;top:860px;animation-delay:5.00s"></i><i class="spark" style="left:300px;top:700px;animation-delay:3.20s"></i><i class="spark" style="left:820px;top:420px;animation-delay:3.70s"></i><i class="spark" style="left:80px;top:980px;animation-delay:5.60s"></i>
+
+ <div class="top">
+  <div class="logo"><img src="logo.png"></div>
+  <div class="tag">⏰ LIMITED OFFER</div>
+ </div>
+
+ <div class="head">
+  <div class="script">Pizza Night Deal</div>
+  <div class="big">2 LARGE <span>PIZZAS</span></div>
+ </div>
+
+ <div class="pizzas">
+  <div class="pz"><img src="pz_chicken_cut.png"><div class="name">Deviled Chicken</div></div>
+  <div class="pz r"><img src="pz_sausage_cut.png"><div class="name">Sausage Delight</div></div>
+ </div>
+ <div class="plus">+</div>
+
+  <div class="price">
+  <div class="was"><small>NORMAL PRICE</small><div class="old">Rs. 3,670</div></div>
+  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#F5C518" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+  <div class="now"><small>OUR PRICE</small><b>Rs. 2,500</b><div class="stamp">SAVE<br>Rs.1,170</div></div>
+ </div>
+ <div class="until">🔥 Hurry! Offer valid <b>only until December 24th</b></div>
+
+ <div class="photos">
+  <img src="p1.jpg"><img src="p2.jpg"><img src="p3.jpg"><img src="p4.jpg">
+  <div class="txt">Dine-in with us<span class="hrs">🕡 Open daily 6:30 AM – 9:30 PM</span><span class="sub">Indoor &amp; rooftop seating</span></div>
+ </div>
+
+ <div class="cta">
+  <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#fff"/><path fill="#25D366" d="M16 5.5a10.4 10.4 0 0 0-9 15.6L5.6 26.5l5.5-1.4A10.4 10.4 0 1 0 16 5.5zm0 19a8.6 8.6 0 0 1-4.4-1.2l-.3-.2-3.3.9.9-3.2-.2-.3A8.6 8.6 0 1 1 16 24.5zm4.7-6.4c-.3-.1-1.5-.8-1.8-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a7 7 0 0 1-3.5-3c-.3-.5.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.3-.5-.4z"/></svg>
+  <div><div class="l">Order now on WhatsApp</div><div class="n">077 629 8449</div></div>
+  <div class="del">🛵 FREE delivery<br>within 3km · Embilipitiya</div>
+ </div>
+</div>
+</body></html>
