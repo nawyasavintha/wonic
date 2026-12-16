@@ -50,8 +50,10 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
 .photos{position:absolute;top:1072px;left:52px;right:52px;display:flex;gap:16px;align-items:center}
 .photos img{width:112px;height:112px;object-fit:cover;border-radius:22px;border:4px solid rgba(255,248,231,.9);box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .photos img:nth-child(odd){transform:rotate(-3deg)} .photos img:nth-child(even){transform:rotate(3deg)}
-.photos .txt{margin-left:12px;font-weight:600;font-size:27px;line-height:1.25}
-.photos .txt span{color:#F5C518;display:block;font-size:23px;font-weight:500}
+.photos .txt{margin-left:8px;white-space:nowrap;font-weight:600;font-size:27px;line-height:1.25}
+.photos .txt span{display:block}
+.photos .txt .hrs{color:#F5C518;font-size:24px;font-weight:600;margin-top:2px}
+.photos .txt .sub{color:rgba(255,248,231,.8);font-size:20px;font-weight:500}
 .cta{position:absolute;bottom:40px;left:52px;right:52px;height:108px;border-radius:60px;background:#25D366;
  display:flex;align-items:center;padding:0 34px;gap:22px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
 .cta svg{width:66px;height:66px;flex:none}
@@ -89,7 +91,7 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
 
  <div class="photos">
   <img src="p1.jpg"><img src="p2.jpg"><img src="p3.jpg"><img src="p4.jpg">
-  <div class="txt">Dine-in with us<span>Cosy indoor &amp; rooftop seating</span></div>
+  <div class="txt">Dine-in with us<span class="hrs">🕡 Open daily 6:30 AM – 9:30 PM</span><span class="sub">Indoor &amp; rooftop seating</span></div>
  </div>
 
  <div class="cta">
