@@ -77,6 +77,12 @@ body{background:#ddd;font-family:P;color:#1F3B27}
 .ft .m .g{font-size:26px}.ft .m .h{font-size:10.5px}
 .ft .r{font-size:11.5px;line-height:1.6}
 .sd .it .n,.sd .it .p{font-size:15px}.sd .cols{gap:22px}.sd.card{padding:14px 22px 10px 18px}
+
+.pz2{top:200px!important}
+.pz2 .card{padding:8px 18px 2px}
+.pz2 .it2{padding:2px 0}.pz2 .it2 .n{font-size:15px}.pz2 .it2 .d{font-size:10px;margin-top:0}.pz2 .it2 .p{font-size:15px}
+.pz2 .sec{margin-bottom:10px}.pz2 .sh{margin-bottom:0}.pz2 .sh h2{font-size:23px}
+.pz2 .sizes{margin:-6px 0 0}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute">
  <defs>
@@ -138,22 +144,24 @@ ${CONTACT}`);
 
 // ---------- PAGE 2: pizza ----------
 const S=[['Classic Margherita','Home-made tomato sauce, mozzarella, basil leaves, tomato slices','1,100','1,630'],
-['Sausage Delight','Home-made tomato sauce, mozzarella, jumbo sausage','1,410','1,780'],
-['Deviled Chicken','Home-made deviled sauce, mozzarella, veggies, chicken','1,499','1,890'],
-['Double Chicken &amp; Cheese','Home-made tomato sauce, mozzarella, cream cheese, chicken','1,600','1,999'],
-['Hot &amp; Spicy Chicken','Home-made tomato sauce, mozzarella, nai miris, chicken','1,499','1,890']];
+['Sausage Delight','Home-made tomato sauce, mozzarella, sausage','1,410','1,780'],
+['Deviled Chicken','Home-made tomato sauce, mozzarella, veggies, chicken, deviled sauce','1,499','1,890'],
+['Double Chicken &amp; Cheese','Home-made tomato sauce, mozzarella, cream cheese, chicken, veggies','1,600','1,999'],
+['Hot &amp; Spicy Chicken','Home-made tomato sauce, mozzarella, veggies, chicken, kochchi sauce','1,499','1,890'],
+['BBQ Chicken','Home-made tomato sauce, mozzarella, BBQ sauce, veggies, chicken','1,790','2,290','NEW'],
+['Honey Glazed Chicken','Home-made tomato sauce, mozzarella, honey-glazed chicken','1,790','2,290','NEW']];
 const SU=[['Calzone','Home-made tomato sauce, mozzarella, chicken','1,850','2,030'],
 ['Black Pepper Pork','Tomato sauce, mozzarella, pork, onion, green chilli, capsicum','2,100','2,750'],
 ['Beef Keema','Home-made tomato sauce, mozzarella, beef, coriander','2,100','2,690'],
 ['Chicken Napoletana','Home-made tomato sauce, mozzarella, chicken','1,650','2,650'],
 ['Fiorentina (Egg Base)','Home-made tomato sauce, mozzarella, spinach, egg','2,100','2,390'],
 ['Pizza Pollo','Tomato sauce, mozzarella, basil, capsicum, bell pepper, onion rings','1,699','2,200'],
-['Frozen Special Meat Lovers','Tomato sauce, mozzarella, pork, sausage, chicken, beef',null,'2,999','CHEF\'S SPECIAL']];
+['Frozen Special Meat Lovers','Tomato sauce, mozzarella, pork, sausage, chicken, beef',null,'2,480','CHEF\'S SPECIAL']];
 pages.push(`${head('Hot from the Oven','PIZZA')}
 <div class="bd pz2" style="top:206px">
  <div class="sec card">${sec('SIGNATURE','our classics','slice')}
   <div class="sizes"><span>8″</span><span>14″</span></div>
-  ${S.map(r=>it2(r[0],r[1],R(r[2]),R(r[3]))).join('')}</div>
+  ${S.map(r=>it2(r[0],r[1],R(r[2]),R(r[3]),r[4])).join('')}</div>
  <div class="sec card y" style="margin-bottom:0">${sec('SUPREME','loaded with flavour','lemon')}
   <div class="sizes"><span>8″</span><span>14″</span></div>
   ${SU.map(r=>it2(r[0],r[1],r[2]?R(r[2]):null,R(r[3]),r[4])).join('')}</div>
@@ -184,12 +192,12 @@ pages.push(`${head('Freshly Squeezed','BEVERAGES')}
 <div class="bd">
  <div class="cols">
   <div class="sec card y">${sec('FRESH JUICE','','lemon')}
-   ${[['Lime',300],['Watermelon',300],['Mango',350],['Avocado',350],['Woodapple',350],['Orange',400]].map(r=>it(r[0],R(r[1]))).join('')}</div>
+   ${[['Lime',350],['Watermelon',350],['Mango',450],['Avocado',450],['Orange',500]].map(r=>it(r[0],R(r[1]))).join('')}</div>
   <div class="sec card">${sec('MILKSHAKES','','slice')}
-   ${[['Falooda',400],['Iced Milo',500],['Creamy Vanilla',550],['Iced Chocolate',550]].map(r=>it(r[0],R(r[1]))).join('')}</div>
+   ${[['Falooda',400],['Iced Milo',550],['Creamy Vanilla',550],['Iced Chocolate',550]].map(r=>it(r[0],R(r[1]))).join('')}</div>
  </div>
  <div class="sec card" style="width:calc(50% - 18px)">${sec('HOT BEVERAGES','','leaf')}
-  ${[['Ceylon Tea',50],['Milk Tea',150],['Nescafé',160],['Nestomalt',160]].map(r=>it(r[0],R(r[1]))).join('')}</div>
+  ${[['Ceylon Tea',50],['Milk Tea',180],['Nescafé',200],['Nestomalt',200],['Black Coffee',200]].map(r=>it(r[0],R(r[1]))).join('')}</div>
 </div>
 ${deco('lemon',190,'right:40px;bottom:200px;transform:rotate(-12deg)')}${deco('slice',120,'right:210px;bottom:170px')}
 ${deco('leaf',70,'right:60px;bottom:380px;transform:rotate(60deg)')}
