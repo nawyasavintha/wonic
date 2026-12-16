@@ -123,6 +123,10 @@ html,body{margin:0}
 
 .chefx .rib{display:flex;align-items:center;gap:8px}
 .st{width:13px;height:13px;fill:#1F3B27}
+
+.rice .sizes{align-items:center}
+.rice .bas{margin-right:auto;font-style:normal;font-weight:700;font-size:11px;letter-spacing:2px;color:#1F3B27;
+ background:linear-gradient(180deg,#FFE066,#F5C518);padding:4px 12px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute">
  <defs>
@@ -219,8 +223,8 @@ const SD=[['Omelet','600'],['Cheese Omelet','850'],['Vegetable Chop Suey','900']
 ['Deviled Prawns','2,200'],['Grilled Beef with Mashed Potato','2,650']];
 pages.push(`${head('Wok-Tossed Goodness','RICE &amp; SIDES')}
 <div class="bd" style="top:212px">
- <div class="sec card y rice">${sec('FRIED RICE','fresh off the wok','lemon')}
-  <div class="sizes"><span style="width:112px">Medium</span><span style="width:112px">Large</span></div>
+ <div class="sec card y rice">${sec('BASMATI FRIED RICE','fresh off the wok','lemon')}
+  <div class="sizes"><em class="bas">PREMIUM BASMATI RICE</em><span style="width:112px">Medium</span><span style="width:112px">Large</span></div>
   <style>.rice .sizes span{margin-left:8px}</style>
   ${[['Egg Fried Rice','750','950'],['Chicken Fried Rice','950','1,450'],['Mix Chicken Fried Rice','1,200','1,650']]
     .map(r=>`<div class="it2"><div class="nm"><span class="n">${r[0]}</span></div><div class="p" style="width:120px">${R(r[1])}</div><div class="p" style="width:120px">${R(r[2])}</div></div>`).join('')}</div>
