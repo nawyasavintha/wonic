@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:400;src:url(fonts/Poppins-500.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(fonts/Poppins-600.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/Poppins-700.ttf)}
+@font-face{font-family:GV;src:url(fonts/GreatVibes.ttf)}
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#ddd;font-family:P;color:#1F3B27}
+.page{position:relative;width:794px;height:1123px;overflow:hidden;background:#FBF6EA;margin:0 auto 20px;page-break-after:always;
+ background-image:radial-gradient(rgba(31,74,44,.06) 1.2px,transparent 1.4px);background-size:22px 22px}
+.frame{position:absolute;inset:18px;border:2px solid #1F4A2C;border-radius:18px}
+.frame:after{content:"";position:absolute;inset:6px;border:1px solid rgba(214,168,0,.7);border-radius:13px}
+/* header */
+.hd{position:absolute;top:0;left:0;right:0;height:196px;background:#1F4A2C;border-radius:0 0 50% 50%/0 0 46px 46px;overflow:hidden}
+.hd:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(245,197,24,.16) 1.4px,transparent 1.6px);background-size:20px 20px}
+.logo{position:absolute;top:26px;left:42px;width:130px;height:130px;border-radius:50%;overflow:hidden;border:4px solid #F5C518;background:#FAF5EA;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:2}
+.logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.13)}
+.ht{position:absolute;top:30px;left:200px;right:40px;color:#FFF8E7;z-index:2}
+.ht .s{font-family:GV;font-size:44px;color:#F5C518;line-height:1}
+.ht .t{font-weight:700;font-size:54px;letter-spacing:1px;line-height:1.05}
+.ht .u{font-weight:600;font-size:13px;letter-spacing:5px;color:rgba(255,248,231,.75);margin-top:6px}
+/* body */
+.bd{position:absolute;top:220px;left:54px;right:54px;bottom:150px}
+.sec{margin-bottom:22px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sh h2{font-weight:700;font-size:25px;letter-spacing:3px;color:#1F4A2C;white-space:nowrap}
+.sh .sc{font-family:GV;font-size:30px;color:#C99A00;margin-left:2px;white-space:nowrap}
+.sh .ln{flex:1;height:2px;background:linear-gradient(90deg,#1F4A2C,rgba(31,74,44,0))}
+.sh svg{width:30px;height:30px;flex:none}
+.it{display:flex;align-items:baseline;gap:8px;padding:5px 0}
+.it .n{font-weight:600;font-size:16.5px;white-space:nowrap}
+.it .d{display:block;font-weight:400;font-size:11.5px;color:#5C6F60;margin-top:1px;white-space:normal;letter-spacing:.2px}
+.it .nm{min-width:0}
+.it .dot{flex:1;border-bottom:2px dotted rgba(31,74,44,.35);transform:translateY(-4px);min-width:20px}
+.it .p{font-weight:700;font-size:16.5px;color:#1F4A2C;white-space:nowrap}
+.it .p small{font-weight:600;font-size:11px;color:#8A7A3A;margin-right:3px}
+.sub{font-weight:600;font-size:12px;color:#8A7A3A;letter-spacing:2px;margin:4px 0 2px 2px}
+.ind{padding-left:16px}
+.ind .n{font-weight:400}
+.cols{display:flex;gap:36px}.cols>div{flex:1}
+.sizes{display:flex;justify-content:flex-end;gap:0;font-weight:700;font-size:13px;color:#fff;margin:-4px 0 4px}
+.sizes span{width:88px;text-align:center;background:#1F4A2C;border-radius:10px;padding:3px 0;margin-left:8px}
+.it2{display:flex;align-items:baseline;padding:5px 0}
+.it2 .nm{flex:1;min-width:0}.it2 .n{font-weight:600;font-size:16px}
+.it2 .d{display:block;font-weight:400;font-size:11px;color:#5C6F60;margin-top:1px}
+.it2 .p{width:96px;text-align:right;font-weight:700;font-size:15.5px;color:#1F4A2C;white-space:nowrap}
+.it2 .p.na{color:#B6AD8E;font-weight:600}
+.tag{display:inline-block;background:#F5C518;color:#1F3B27;font-weight:700;font-size:10px;letter-spacing:1px;padding:2px 8px;border-radius:8px;margin-left:6px;vertical-align:3px}
+.card{background:rgba(255,255,255,.72);border:1.5px solid rgba(31,74,44,.18);border-radius:16px;padding:14px 18px 10px;box-shadow:0 4px 14px rgba(31,74,44,.06)}
+.card.y{background:rgba(245,197,24,.12);border-color:rgba(214,168,0,.45)}
+.rice .it2 .p{width:120px}
+/* footer */
+.ft{position:absolute;left:0;right:0;bottom:0;height:128px;background:#1F4A2C;color:#FFF8E7;border-radius:50% 50% 0 0/40px 40px 0 0;
+ display:flex;align-items:center;justify-content:space-between;padding:22px 52px 0}
+.ft .c{font-size:13px;line-height:1.55}
+.ft .c b{color:#F5C518;font-weight:700;font-size:17px;letter-spacing:.5px}
+.ft .m{text-align:center}
+.ft .m .g{font-family:GV;font-size:34px;color:#F5C518;line-height:1}
+.ft .m .h{font-size:11.5px;letter-spacing:2px;color:rgba(255,248,231,.8);margin-top:4px}
+.ft .r{text-align:right;font-size:13px;line-height:1.55}
+.ft .r b{color:#F5C518;font-weight:700}
+.deco{position:absolute;opacity:.9}
+
+.ft .c,.ft .r{white-space:nowrap}
+.ft .m .g{font-size:29px;white-space:nowrap}
+.ft .r{font-size:12px}
+.pz2 .card{padding:10px 18px 4px}
+.pz2 .it2{padding:3px 0}.pz2 .it2 .n{font-size:15.5px}.pz2 .it2 .d{font-size:10.5px}
+.pz2 .sec{margin-bottom:14px}.pz2 .sh{margin-bottom:4px}
+.sd .cols{display:grid;grid-template-columns:.86fr 1.14fr;gap:26px}
+.sd .it{padding:7px 0}.sd .it .n,.sd .it .p{font-size:15.5px}
+
+.ft{padding:22px 40px 0}
+.ft .c{font-size:12px}.ft .c b{font-size:15.5px}
+.ft .m .g{font-size:26px}.ft .m .h{font-size:10.5px}
+.ft .r{font-size:11.5px;line-height:1.6}
+.sd .it .n,.sd .it .p{font-size:15px}.sd .cols{gap:22px}.sd.card{padding:14px 22px 10px 18px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="lemon" viewBox="0 0 100 100">
+   <path d="M50 30c-20 0-34 12-34 28s14 26 34 26 34-10 34-26S70 30 50 30z" fill="#F5C518"/>
+   <path d="M50 30c-20 0-34 12-34 28 0 3 1 6 2 8 6-18 22-26 40-26 10 0 18 3 24 8-4-11-17-18-32-18z" fill="#FFE066"/>
+   <ellipse cx="38" cy="48" rx="8" ry="4" fill="#FFF6C8" transform="rotate(-20 38 48)"/>
+   <path d="M50 30c2-6 6-10 12-12" stroke="#5B4A12" stroke-width="3" fill="none"/>
+   <path d="M60 18c10-10 26-8 32-2-8 8-22 10-32 2z" fill="#2F7A3E"/>
+   <path d="M60 18c10-4 20-4 32-2" stroke="#1F4A2C" stroke-width="1.5" fill="none"/>
+  </symbol>
+  <symbol id="leaf" viewBox="0 0 100 100">
+   <path d="M10 90C10 40 40 10 90 10 90 60 60 90 10 90z" fill="#2F7A3E"/>
+   <path d="M10 90L80 20" stroke="#1F4A2C" stroke-width="3"/>
+  </symbol>
+  <symbol id="slice" viewBox="0 0 100 100">
+   <circle cx="50" cy="50" r="46" fill="#F5C518"/><circle cx="50" cy="50" r="39" fill="#FFF3B0"/>
+   <g stroke="#F5C518" stroke-width="4">
+    <path d="M50 12V88M12 50H88M23 23L77 77M77 23L23 77"/></g>
+   <circle cx="50" cy="50" r="5" fill="#F5C518"/>
+  </symbol>
+ </defs>
+</svg>
+<div id="pages"></div>
+<script>
+const CONTACT=`<div class="ft">
+ <div class="c">📞 Call &nbsp;<b>076 868 0223</b><br>💬 WhatsApp &nbsp;<b>077 629 8449</b></div>
+ <div class="m"><div class="g">Good Food, Good Mood!</div><div class="h">OPEN DAILY · 6:30 AM – 9:30 PM</div></div>
+ <div class="r">📍 Near Dissanayake Garden,<br>Rathnapura Rd, Udagama, Embilipitiya<br><b>🛵 Free delivery within 3km</b></div>
+</div>`;
+const icon=k=>`<svg><use href="#${k}"/></svg>`;
+function head(script,title){return `<div class="hd"><div class="logo"><img src="logo.png"></div>
+ <div class="ht"><div class="s">${script}</div><div class="t">${title}</div><div class="u">FROZEN LEMON RESTAURANT · EMBILIPITIYA</div></div></div>`}
+function sec(t,sc,ic='leaf'){return `<div class="sh">${icon(ic)}<h2>${t}</h2>${sc?`<span class="sc">${sc}</span>`:''}<div class="ln"></div></div>`}
+function it(n,p,d,cls=''){return `<div class="it ${cls}"><div class="nm"><span class="n">${n}</span>${d?`<span class="d">${d}</span>`:''}</div><div class="dot"></div><div class="p">${p}</div></div>`}
+function it2(n,d,a,b,tag){const f=v=>v?`<div class="p">${v}</div>`:`<div class="p na">—</div>`;
+ return `<div class="it2"><div class="nm"><span class="n">${n}</span>${tag?`<span class="tag">${tag}</span>`:''}${d?`<span class="d">${d}</span>`:''}</div>${f(a)}${f(b)}</div>`}
+const deco=(k,s,css)=>`<svg class="deco" style="width:${s}px;height:${s}px;${css}"><use href="#${k}"/></svg>`;
+const R=x=>'Rs. '+x;
+const pages=[];
+
+// ---------- PAGE 1: soup, appetizers, pasta ----------
+pages.push(`${head('Taste the Freshness','FOOD MENU')}
+<div class="bd">
+ <div class="sec card">${sec('SOUP','warm & comforting','slice')}
+  ${it('Soup of the Day',R(400),'Served with bread and butter')}</div>
+ <div class="sec card y">${sec('APPETIZERS','to start','lemon')}
+  <div class="sub">GARLIC BREAD</div>
+  ${it('Classic',R(540),'','ind')}${it('With Cheese',R(840),'','ind')}
+  ${it('French Fries',R(560))}
+  ${it('Loaded Fries',R('1,250'),'Crispy fries loaded with chicken')}</div>
+ <div class="sec card">${sec('PASTA','creamy & saucy','leaf')}
+  ${it('Mac &amp; Cheese',R(950),'Classic baked macaroni in rich cheese sauce')}
+  ${it('Alfredo',R('1,450'),'Chicken &amp; mushroom in creamy white sauce')}
+  ${it('Arrabbiata',R('1,450'),'Garlic, spicy tomato sauce &amp; basil leaves')}</div>
+</div>
+${deco('lemon',120,'right:30px;bottom:150px;transform:rotate(-15deg)')}${deco('leaf',60,'right:140px;bottom:156px;transform:rotate(40deg)')}
+${CONTACT}`);
+
+// ---------- PAGE 2: pizza ----------
+const S=[['Classic Margherita','Home-made tomato sauce, mozzarella, basil leaves, tomato slices','1,100','1,630'],
+['Sausage Delight','Home-made tomato sauce, mozzarella, jumbo sausage','1,410','1,780'],
+['Deviled Chicken','Home-made deviled sauce, mozzarella, veggies, chicken','1,499','1,890'],
+['Double Chicken &amp; Cheese','Home-made tomato sauce, mozzarella, cream cheese, chicken','1,600','1,999'],
+['Hot &amp; Spicy Chicken','Home-made tomato sauce, mozzarella, nai miris, chicken','1,499','1,890']];
+const SU=[['Calzone','Home-made tomato sauce, mozzarella, chicken',null,'2,030'],
+['Black Pepper Pork','Tomato sauce, mozzarella, pork, onion, green chilli, capsicum','2,100','2,750'],
+['Beef Keema','Home-made tomato sauce, mozzarella, beef, coriander','2,100','2,690'],
+['Chicken Napoletana','Home-made tomato sauce, mozzarella, chicken','1,650','2,650'],
+['Fiorentina (Egg Base)','Home-made tomato sauce, mozzarella, spinach, egg','2,100','2,390'],
+['Pizza Pollo','Tomato sauce, mozzarella, basil, capsicum, bell pepper, onion rings','1,699','2,200'],
+['Frozen Special Meat Lovers','Tomato sauce, mozzarella, pork, sausage, chicken, beef',null,'2,999','CHEF\'S SPECIAL']];
+pages.push(`${head('Hot from the Oven','PIZZA')}
+<div class="bd pz2" style="top:206px">
+ <div class="sec card">${sec('SIGNATURE','our classics','slice')}
+  <div class="sizes"><span>8″</span><span>14″</span></div>
+  ${S.map(r=>it2(r[0],r[1],R(r[2]),R(r[3]))).join('')}</div>
+ <div class="sec card y" style="margin-bottom:0">${sec('SUPREME','loaded with flavour','lemon')}
+  <div class="sizes"><span>8″</span><span>14″</span></div>
+  ${SU.map(r=>it2(r[0],r[1],r[2]?R(r[2]):null,R(r[3]),r[4])).join('')}</div>
+</div>${CONTACT}`);
+
+// ---------- PAGE 3: rice & side dishes ----------
+const SD=[['Omelet','600'],['Cheese Omelet','850'],['Vegetable Chop Suey','900'],['Chicken Mix Chop Suey','1,800'],
+['Deviled Chicken','1,600'],['Fried Chicken','1,500'],['Chicken Bistake','1,700'],['Grilled Chicken (S)','1,600'],
+['Grilled Chicken (L)','2,400'],['Thai Chicken','1,800'],['Cheesy Chicken','2,000'],['Pork Chop','2,550'],
+['Deviled Prawns','2,200'],['Grilled Beef with Mashed Potato','2,650']];
+pages.push(`${head('Wok-Tossed Goodness','RICE &amp; SIDES')}
+<div class="bd" style="top:212px">
+ <div class="sec card y rice">${sec('FRIED RICE','fresh off the wok','lemon')}
+  <div class="sizes"><span style="width:112px">Medium</span><span style="width:112px">Large</span></div>
+  <style>.rice .sizes span{margin-left:8px}</style>
+  ${[['Egg Fried Rice','750','950'],['Chicken Fried Rice','950','1,450'],['Mix Chicken Fried Rice','1,200','1,650']]
+    .map(r=>`<div class="it2"><div class="nm"><span class="n">${r[0]}</span></div><div class="p" style="width:120px">${R(r[1])}</div><div class="p" style="width:120px">${R(r[2])}</div></div>`).join('')}</div>
+ <div class="sec card sd">${sec('SIDE DISHES','delicious choices for every craving','leaf')}
+  <div class="cols"><div>${SD.slice(0,7).map(r=>it(r[0],R(r[1]))).join('')}</div>
+  <div>${SD.slice(7).map(r=>it(r[0],R(r[1]))).join('')}</div></div></div>
+</div>
+${deco('slice',110,'left:24px;bottom:146px;opacity:.85')}${deco('leaf',56,'left:118px;bottom:150px;transform:rotate(-30deg)')}
+${deco('lemon',120,'right:28px;bottom:148px;transform:rotate(12deg)')}
+${CONTACT}`);
+
+// ---------- PAGE 4: beverages ----------
+pages.push(`${head('Freshly Squeezed','BEVERAGES')}
+<div class="bd">
+ <div class="cols">
+  <div class="sec card y">${sec('FRESH JUICE','','lemon')}
+   ${[['Lime',300],['Watermelon',300],['Mango',350],['Avocado',350],['Woodapple',350],['Orange',400]].map(r=>it(r[0],R(r[1]))).join('')}</div>
+  <div class="sec card">${sec('MILKSHAKES','','slice')}
+   ${[['Falooda',400],['Iced Milo',500],['Creamy Vanilla',550],['Iced Chocolate',550]].map(r=>it(r[0],R(r[1]))).join('')}</div>
+ </div>
+ <div class="sec card" style="width:calc(50% - 18px)">${sec('HOT BEVERAGES','','leaf')}
+  ${[['Ceylon Tea',50],['Milk Tea',150],['Nescafé',160],['Nestomalt',160]].map(r=>it(r[0],R(r[1]))).join('')}</div>
+</div>
+${deco('lemon',190,'right:40px;bottom:200px;transform:rotate(-12deg)')}${deco('slice',120,'right:210px;bottom:170px')}
+${deco('leaf',70,'right:60px;bottom:380px;transform:rotate(60deg)')}
+${CONTACT}`);
+
+document.getElementById('pages').innerHTML=pages.map(p=>`<section class="page"><div class="frame"></div>${p}</section>`).join('');
+</script>
+</body></html>
