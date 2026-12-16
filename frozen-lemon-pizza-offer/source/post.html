@@ -7,9 +7,11 @@
 @font-face{font-family:GV;src:url(fonts/GreatVibes.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
-.post{position:relative;width:1080px;height:1350px;overflow:hidden;
- background:radial-gradient(circle at 50% 46%,#2E6B3D 0%,#1D4A2A 45%,#0F2C19 100%)}
-.dots{position:absolute;inset:0;opacity:.07;
+.post{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0F2C19 url(bg.jpg) center/cover}
+.post:before{content:"";position:absolute;inset:0;background:
+ linear-gradient(180deg,rgba(12,38,22,.93) 0%,rgba(18,58,32,.80) 30%,rgba(16,48,28,.72) 55%,rgba(10,30,18,.95) 100%)}
+.post>*{z-index:1}
+.dots{position:absolute;inset:0;opacity:.035;
  background-image:radial-gradient(#F5C518 1.6px,transparent 1.8px);background-size:34px 34px}
 .blob{position:absolute;border-radius:50%;filter:blur(70px)}
 .top{position:absolute;top:40px;left:52px;right:52px;display:flex;align-items:center;justify-content:space-between}
@@ -21,24 +23,25 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
 .script{font-family:GV;font-size:74px;color:#F5C518;line-height:1;margin-bottom:-6px}
 .big{font-weight:700;font-size:118px;line-height:1.02;letter-spacing:-2px;text-shadow:0 8px 24px rgba(0,0,0,.35)}
 .big span{color:#F5C518}
-.pizzas{position:absolute;top:418px;left:40px;right:40px;display:flex;justify-content:space-between;align-items:flex-start}
-.pz{width:470px;text-align:center}
-.pz svg{width:310px;height:310px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
-.pz .name{margin-top:6px;display:inline-block;background:rgba(255,248,231,.12);border:2px solid rgba(245,197,24,.7);
+.pizzas{position:absolute;top:400px;left:20px;right:20px;display:flex;justify-content:center;gap:0;align-items:flex-start}
+.pz{width:500px;text-align:center;position:relative}
+.pz img{width:390px;height:auto;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6)) drop-shadow(0 6px 8px rgba(0,0,0,.4));transform:rotate(-8deg)}
+.pz.r img{transform:rotate(10deg)}
+.pz .name{margin-top:-6px;backdrop-filter:blur(6px);display:inline-block;background:rgba(255,248,231,.12);border:2px solid rgba(245,197,24,.7);
  padding:8px 22px;border-radius:30px;font-weight:600;font-size:28px}
-.plus{position:absolute;left:50%;top:530px;transform:translateX(-50%);width:84px;height:84px;border-radius:50%;
+.plus{position:absolute;left:50%;top:560px;transform:translateX(-50%);z-index:2;width:84px;height:84px;border-radius:50%;
  background:#F5C518;color:#173A21;font-weight:700;font-size:64px;line-height:84px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.price{position:absolute;top:792px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:26px}
+.price{position:absolute;top:860px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:26px}
 .now{background:#F5C518;color:#173A21;border-radius:26px;padding:6px 36px 10px;box-shadow:0 14px 34px rgba(0,0,0,.4);transform:rotate(-2deg)}
 .now small{display:block;font-weight:600;font-size:24px;letter-spacing:2px;margin-bottom:-10px}
-.now b{font-weight:700;font-size:96px;letter-spacing:-2px}
+.now b{font-weight:700;font-size:82px;letter-spacing:-2px}
 .was{text-align:left}
 .was .old{font-weight:600;font-size:40px;color:rgba(255,248,231,.75);text-decoration:line-through;text-decoration-color:#FF5A4E;text-decoration-thickness:5px}
 .was .save{margin-top:6px;background:#E8442E;color:#fff;font-weight:700;font-size:26px;padding:6px 16px;border-radius:12px;display:inline-block}
-.until{position:absolute;top:992px;left:0;right:0;text-align:center;font-weight:600;font-size:30px}
+.until{position:absolute;top:1018px;left:0;right:0;text-align:center;font-weight:600;font-size:30px}
 .until b{color:#F5C518}
-.photos{position:absolute;top:1044px;left:52px;right:52px;display:flex;gap:16px;align-items:center}
-.photos img{width:126px;height:126px;object-fit:cover;border-radius:22px;border:4px solid rgba(255,248,231,.9);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.photos{position:absolute;top:1072px;left:52px;right:52px;display:flex;gap:16px;align-items:center}
+.photos img{width:112px;height:112px;object-fit:cover;border-radius:22px;border:4px solid rgba(255,248,231,.9);box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .photos img:nth-child(odd){transform:rotate(-3deg)} .photos img:nth-child(even){transform:rotate(3deg)}
 .photos .txt{margin-left:12px;font-weight:600;font-size:27px;line-height:1.25}
 .photos .txt span{color:#F5C518;display:block;font-size:23px;font-weight:500}
@@ -65,46 +68,8 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
  </div>
 
  <div class="pizzas">
-  <div class="pz">
-   <svg viewBox="0 0 200 200">
-    <defs><radialGradient id="cr" cx="50%" cy="45%"><stop offset="78%" stop-color="#E9A84C"/><stop offset="100%" stop-color="#B06A22"/></radialGradient>
-    <radialGradient id="ch1" cx="45%" cy="40%"><stop offset="0%" stop-color="#FFE08A"/><stop offset="100%" stop-color="#F3B33D"/></radialGradient></defs>
-    <circle cx="100" cy="100" r="96" fill="url(#cr)"/>
-    <circle cx="100" cy="100" r="82" fill="#C8401F"/>
-    <path d="M100 22 C140 20 178 52 178 98 C180 140 146 178 100 178 C58 180 22 146 22 102 C20 60 56 22 100 22Z" fill="url(#ch1)"/>
-    <!-- deviled chicken chunks -->
-    <g fill="#C9661E" stroke="#8E3E12" stroke-width="1.5">
-     <rect x="58" y="52" width="20" height="15" rx="5" transform="rotate(-15 68 60)"/><rect x="112" y="46" width="22" height="15" rx="5" transform="rotate(20 123 53)"/>
-     <rect x="140" y="92" width="20" height="15" rx="5"/><rect x="84" y="88" width="22" height="16" rx="5" transform="rotate(10 95 96)"/>
-     <rect x="48" y="104" width="20" height="15" rx="5" transform="rotate(-25 58 111)"/><rect x="100" y="132" width="22" height="15" rx="5" transform="rotate(-8 111 139)"/>
-     <rect x="64" y="146" width="18" height="14" rx="5"/><rect x="130" y="138" width="18" height="14" rx="5" transform="rotate(30 139 145)"/>
-    </g>
-    <!-- onion rings, capsicum, chilli -->
-    <g fill="none" stroke="#F4E6F0" stroke-width="3" opacity=".9"><ellipse cx="90" cy="62" rx="10" ry="6"/><ellipse cx="128" cy="116" rx="9" ry="6"/><ellipse cx="72" cy="126" rx="9" ry="5"/></g>
-    <g fill="#2F8A3C"><path d="M140 66 q10 2 12 12 q-10 0 -12 -12z"/><path d="M78 84 q-10 4 -10 14 q10 -4 10 -14z"/><path d="M112 156 q10 -2 14 6 q-10 2 -14 -6z"/><path d="M150 124 q8 6 4 14 q-8 -6 -4 -14z"/></g>
-    <g fill="#E3261B"><circle cx="104" cy="72" r="3.5"/><circle cx="62" cy="88" r="3"/><circle cx="122" cy="96" r="3"/><circle cx="88" cy="156" r="3"/><circle cx="152" cy="108" r="3"/></g>
-    <g stroke="#FFF2C4" stroke-width="2" opacity=".55"><path d="M100 18 V182"/><path d="M18 100 H182"/><path d="M42 42 L158 158"/><path d="M158 42 L42 158"/></g>
-   </svg>
-   <div class="name">Deviled Chicken</div>
-  </div>
-  <div class="pz">
-   <svg viewBox="0 0 200 200">
-    <defs><radialGradient id="ch2" cx="45%" cy="40%"><stop offset="0%" stop-color="#FFE7A0"/><stop offset="100%" stop-color="#F0B040"/></radialGradient></defs>
-    <circle cx="100" cy="100" r="96" fill="url(#cr)"/>
-    <circle cx="100" cy="100" r="82" fill="#C8401F"/>
-    <path d="M100 22 C142 22 178 56 178 100 C178 142 144 178 100 178 C56 178 22 144 22 100 C22 58 58 22 100 22Z" fill="url(#ch2)"/>
-    <!-- sausage slices -->
-    <g fill="#B5452A" stroke="#7E2A16" stroke-width="2">
-     <circle cx="70" cy="62" r="12"/><circle cx="122" cy="56" r="12"/><circle cx="150" cy="96" r="12"/><circle cx="98" cy="98" r="13"/>
-     <circle cx="56" cy="110" r="12"/><circle cx="128" cy="138" r="12"/><circle cx="80" cy="148" r="12"/>
-    </g>
-    <g fill="#E07A5A" opacity=".8"><circle cx="66" cy="58" r="3"/><circle cx="118" cy="52" r="3"/><circle cx="146" cy="92" r="3"/><circle cx="94" cy="94" r="3"/><circle cx="52" cy="106" r="3"/><circle cx="124" cy="134" r="3"/><circle cx="76" cy="144" r="3"/></g>
-    <g fill="#2F8A3C"><ellipse cx="96" cy="70" rx="6" ry="3" transform="rotate(30 96 70)"/><ellipse cx="128" cy="100" rx="6" ry="3"/><ellipse cx="74" cy="90" rx="6" ry="3" transform="rotate(-40 74 90)"/><ellipse cx="104" cy="150" rx="6" ry="3" transform="rotate(20 104 150)"/></g>
-    <g fill="#1D1D1D"><circle cx="110" cy="80" r="4"/><circle cx="84" cy="122" r="4"/><circle cx="148" cy="124" r="4"/><circle cx="64" cy="84" r="4"/></g>
-    <g stroke="#FFF2C4" stroke-width="2" opacity=".55"><path d="M100 18 V182"/><path d="M18 100 H182"/><path d="M42 42 L158 158"/><path d="M158 42 L42 158"/></g>
-   </svg>
-   <div class="name">Sausage Delight</div>
-  </div>
+  <div class="pz"><img src="pz_chicken_cut.png"><div class="name">Deviled Chicken</div></div>
+  <div class="pz r"><img src="pz_sausage_cut.png"><div class="name">Sausage Delight</div></div>
  </div>
  <div class="plus">+</div>
 
