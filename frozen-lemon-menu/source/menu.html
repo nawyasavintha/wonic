@@ -129,6 +129,15 @@ html,body{margin:0}
  background:linear-gradient(180deg,#FFE066,#F5C518);padding:4px 12px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 
 .ft .c .big b{font-size:24px;letter-spacing:1px}
+
+.ksub{display:flex;align-items:center;gap:10px;margin:8px 0 2px}
+.ksub span{font-weight:700;font-size:13px;letter-spacing:3px;color:#1F3B27;background:linear-gradient(180deg,#FFE066,#F5C518);padding:3px 12px;border-radius:10px}
+.ksub:after{content:"";flex:1;height:1.5px;background:rgba(31,74,44,.25)}
+.rice .it2{padding:4px 0}
+
+.rs .sec{margin-bottom:16px}.rs .card{padding:12px 18px 8px}
+.rs .rice .it2{padding:3px 0}.rs .sh{margin-bottom:4px}
+.rs .sd .it{padding:5px 0}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute">
  <defs>
@@ -224,18 +233,19 @@ const SD=[['Omelet','600'],['Cheese Omelet','850'],['Vegetable Chop Suey','900']
 ['Grilled Chicken (L)','2,400'],['Thai Chicken','1,800'],['Cheesy Chicken','2,000'],['Pork Chop','2,550'],
 ['Deviled Prawns','2,200'],['Grilled Beef with Mashed Potato','2,650']];
 pages.push(`${head('Wok-Tossed Goodness','RICE &amp; SIDES')}
-<div class="bd" style="top:212px">
- <div class="sec card y rice">${sec('BASMATI FRIED RICE','fresh off the wok','lemon')}
+<div class="bd rs" style="top:206px">
+ <div class="sec card y rice">${sec('BASMATI FRIED RICE','wok special','lemon')}
   <div class="sizes"><em class="bas">PREMIUM BASMATI RICE</em><span style="width:112px">Medium</span><span style="width:112px">Large</span></div>
   <style>.rice .sizes span{margin-left:8px}</style>
-  ${[['Egg Fried Rice','750','950'],['Chicken Fried Rice','950','1,450'],['Mix Chicken Fried Rice','1,200','1,650'],['Thai Chicken Rice','1,150','1,650'],['Thai Mix Rice','1,400','1,850'],['Nasi Goreng (Mix)','1,400','1,850']]
+  ${[['Egg Fried Rice','750','950'],['Chicken Fried Rice','950','1,450'],['Mix Fried Rice','1,200','1,650'],['Thai Chicken Rice','1,150','1,650'],['Thai Mix Rice','1,400','1,850'],['Nasi Goreng (All Meat)','1,500','1,900']]
+    .map(r=>`<div class="it2"><div class="nm"><span class="n">${r[0]}</span></div><div class="p" style="width:120px">${R(r[1])}</div><div class="p" style="width:120px">${R(r[2])}</div></div>`).join('')}
+  <div class="ksub"><span>KOTTU</span></div>
+  ${[['Chicken Cheese Kottu','1,100','1,950'],['Chicken Kottu','1,000','1,850'],['Egg Kottu','800','1,600']]
     .map(r=>`<div class="it2"><div class="nm"><span class="n">${r[0]}</span></div><div class="p" style="width:120px">${R(r[1])}</div><div class="p" style="width:120px">${R(r[2])}</div></div>`).join('')}</div>
  <div class="sec card sd">${sec('SIDE DISHES','delicious choices for every craving','leaf')}
   <div class="cols"><div>${SD.slice(0,7).map(r=>it(r[0],R(r[1]))).join('')}</div>
   <div>${SD.slice(7).map(r=>it(r[0],R(r[1]))).join('')}</div></div></div>
 </div>
-${deco('slice',84,'left:30px;bottom:136px;opacity:.85')}${deco('leaf',44,'left:104px;bottom:138px;transform:rotate(-30deg)')}
-${deco('lemon',92,'right:34px;bottom:134px;transform:rotate(12deg)')}
 ${CONTACT}`);
 
 // ---------- PAGE 4: beverages ----------
