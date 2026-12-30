@@ -7,7 +7,7 @@
 @font-face{font-family:GV;src:url(fonts/GreatVibes.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
-.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0F2C19 url(bg.jpg) center/cover;animation:kb 20s linear both}
+.stage{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0F2C19 url(bg.jpg) center/cover;animation:kb 24.2s linear both}
 @keyframes kb{from{background-size:118%}to{background-size:100%}}
 .stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,38,22,.94) 0%,rgba(18,58,32,.86) 40%,rgba(10,30,18,.96) 100%)}
 .dots{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#F5C518 1.6px,transparent 1.8px);background-size:34px 34px}
@@ -47,7 +47,7 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
 .chef .p small{font-size:22px;margin-right:6px;vertical-align:18px}
 @keyframes popIn{0%{opacity:0;scale:.3;rotate:-8deg}100%{opacity:1;scale:1;rotate:0deg}}
 @keyframes bob{50%{translate:0 -8px}}
-.pzimg{position:absolute;width:300px;right:-70px;top:-60px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));animation:spinIn 1.2s cubic-bezier(.2,1,.3,1) .1s both,rot 20s linear 1.3s infinite}
+.pzimg{position:absolute;width:300px;right:-70px;top:-60px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));animation:spinIn 1.2s cubic-bezier(.2,1,.3,1) .1s both,rot 24.2s linear 1.3s infinite}
 @keyframes spinIn{from{rotate:-200deg;scale:.4;opacity:0}to{rotate:0deg;scale:1;opacity:1}}
 @keyframes rot{to{rotate:360deg}}
 .badge{display:inline-block;background:linear-gradient(180deg,#FFE066,#F5C518);color:#173A21;font-weight:700;font-size:20px;letter-spacing:3px;padding:7px 18px;border-radius:18px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
@@ -87,7 +87,7 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
 .bigwa svg{width:92px;height:92px;flex:none}
 .bigwa .l{font-weight:600;font-size:28px;color:#0B3D1E;text-align:left;line-height:1.1}
 .bigwa .n{font-weight:700;font-size:62px;color:#fff;line-height:1.05;text-shadow:0 3px 8px rgba(0,0,0,.2)}
-.bigwa:after{content:"";position:absolute;top:0;bottom:0;width:160px;left:-220px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 1.8s ease-in-out 16.6s infinite}
+.bigwa:after{content:"";position:absolute;top:0;bottom:0;width:160px;left:-220px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 1.8s ease-in-out 20.8s infinite}
 .hand{position:absolute;font-size:84px;right:70px;bottom:-30px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
 @keyframes tap{0%,100%{translate:0 0;scale:1}40%{translate:-12px -14px;scale:1}55%{translate:-12px -14px;scale:.86}70%{translate:0 0;scale:1}}
 .ripple{position:absolute;right:120px;top:40px;width:70px;height:70px;border-radius:50%;border:5px solid #fff;opacity:0}
@@ -109,8 +109,8 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
  <div class="dots"></div>
  <div id="sp"></div>
 
- <!-- SCENE A: PIZZA MENU 0 - 7.4s -->
- <div class="scene" id="A" style="animation:sIn .5s ease-out 0s both, sOut .5s ease-in 7.0s forwards">
+ <!-- SCENE A: PIZZA MENU 0 - 9.8s -->
+ <div class="scene" id="A" style="animation:sIn .5s ease-out 0s both, sOut .5s ease-in 9.4s forwards">
   <div class="logo" style="animation:popIn .6s cubic-bezier(.3,1.7,.5,1) .15s both"><img src="logo.png"></div>
   <div class="hd"><div class="s" style="animation:riseIn .6s ease-out .25s both">Hot from the oven</div>
    <div class="t" style="animation:slamIn .5s cubic-bezier(.2,1.4,.4,1) .45s both">OUR PIZZAS</div></div>
@@ -122,51 +122,51 @@ body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:#FFF8E7}
    <div class="p"><small>14" Rs.</small>2,680</div></div>
  </div>
 
- <!-- SCENE B: BASMATI FRIED RICE 7.4 - 12.6s -->
- <div class="scene" id="B" style="animation:sInR .55s cubic-bezier(.2,1,.3,1) 7.35s both, sOut .5s ease-in 12.3s forwards">
+ <!-- SCENE B: BASMATI FRIED RICE 7.4 - 16s -->
+ <div class="scene" id="B" style="animation:sInR .55s cubic-bezier(.2,1,.3,1) 9.75s both, sOut .5s ease-in 15.7s forwards">
   <div class="logo"><img src="logo.png"></div>
-  <div class="hd"><div class="s" style="animation:riseIn .6s ease-out 7.6s both">Wok-tossed goodness</div>
-   <div class="t" style="animation:slamIn .5s cubic-bezier(.2,1.4,.4,1) 7.8s both;font-size:70px">FRIED RICE</div></div>
-  <div style="position:absolute;top:250px;left:44px;animation:popIn .5s cubic-bezier(.3,1.7,.5,1) 8.1s both"><span class="badge">★ PREMIUM BASMATI RICE</span></div>
-  <div class="list" id="rc" style="top:322px"></div>
+  <div class="hd"><div class="s" style="animation:riseIn .6s ease-out 10s both">Wok-tossed goodness</div>
+   <div class="t" style="animation:slamIn .5s cubic-bezier(.2,1.4,.4,1) 10.2s both;font-size:66px">RICE &amp; KOTTU</div></div>
+  <div style="position:absolute;top:250px;left:44px;animation:popIn .5s cubic-bezier(.3,1.7,.5,1) 10.5s both"><span class="badge">★ PREMIUM BASMATI RICE</span></div>
+  <div class="list" id="rc" style="top:306px"></div>
  </div>
 
- <!-- SCENE C: SHORT EATS 12.6 - 15.6s -->
- <div class="scene" id="C" style="animation:sIn .4s ease-out 12.6s both, sOut .45s ease-in 15.3s forwards">
+ <!-- SCENE C: SHORT EATS 12.6 - 19.8s -->
+ <div class="scene" id="C" style="animation:sIn .4s ease-out 16s both, sOut .45s ease-in 19.5s forwards">
   <div class="se">
-   <div class="a" style="animation:riseIn .5s ease-out 12.75s both">and yes...</div>
-   <div class="b" style="animation:slamIn .45s cubic-bezier(.2,1.4,.4,1) 13.0s both">WE HAVE</div>
-   <div class="c" style="animation:slamIn .5s cubic-bezier(.2,1.6,.4,1) 13.35s both">SHORT EATS</div>
-   <div class="b" style="animation:slamIn .45s cubic-bezier(.2,1.4,.4,1) 13.75s both;font-size:96px">TOO!</div>
-   <div class="d" style="animation:riseIn .5s ease-out 14.15s both">Fresh &amp; tasty, every day 😋</div>
+   <div class="a" style="animation:riseIn .5s ease-out 16.15s both">and yes...</div>
+   <div class="b" style="animation:slamIn .45s cubic-bezier(.2,1.4,.4,1) 16.4s both">WE HAVE</div>
+   <div class="c" style="animation:slamIn .5s cubic-bezier(.2,1.6,.4,1) 16.75s both">SHORT EATS</div>
+   <div class="b" style="animation:slamIn .45s cubic-bezier(.2,1.4,.4,1) 17.15s both;font-size:96px">TOO!</div>
+   <div class="d" style="animation:riseIn .5s ease-out 17.55s both">Fresh &amp; tasty, every day 😋</div>
   </div>
   <div id="emo"></div>
  </div>
 
- <!-- SCENE D: END CARD 15.6 - 20s -->
- <div class="scene" id="D" style="animation:sIn .5s ease-out 15.6s both">
+ <!-- SCENE D: END CARD 15.6 - 24.2s -->
+ <div class="scene" id="D" style="animation:sIn .5s ease-out 19.8s both">
   <div class="end">
-   <div class="lg" style="animation:popIn .7s cubic-bezier(.3,1.7,.5,1) 15.75s both"><img src="logo.png"></div>
-   <div class="h1" style="animation:riseIn .5s ease-out 16.1s both">Hungry?</div>
-   <div class="h2" style="animation:slamIn .5s cubic-bezier(.2,1.4,.4,1) 16.3s both">ORDER NOW!</div>
-   <div class="bigwa" style="animation:popIn .6s cubic-bezier(.3,1.6,.5,1) 16.6s both, wpulse 1.3s ease-in-out 17.4s infinite">
+   <div class="lg" style="animation:popIn .7s cubic-bezier(.3,1.7,.5,1) 19.95s both"><img src="logo.png"></div>
+   <div class="h1" style="animation:riseIn .5s ease-out 20.3s both">Hungry?</div>
+   <div class="h2" style="animation:slamIn .5s cubic-bezier(.2,1.4,.4,1) 20.5s both">ORDER NOW!</div>
+   <div class="bigwa" style="animation:popIn .6s cubic-bezier(.3,1.6,.5,1) 20.8s both, wpulse 1.3s ease-in-out 21.6s infinite">
     <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#fff"/><path fill="#25D366" d="M16 5.5a10.4 10.4 0 0 0-9 15.6L5.6 26.5l5.5-1.4A10.4 10.4 0 1 0 16 5.5zm0 19a8.6 8.6 0 0 1-4.4-1.2l-.3-.2-3.3.9.9-3.2-.2-.3A8.6 8.6 0 1 1 16 24.5zm4.7-6.4c-.3-.1-1.5-.8-1.8-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a7 7 0 0 1-3.5-3c-.3-.5.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.3-.5-.4z"/></svg>
     <div><div class="l">Tap to order on WhatsApp</div><div class="n">076 868 0223</div></div>
-    <div class="ripple" style="animation:rip 1.3s ease-out 17.4s infinite"></div>
-    <div class="hand" style="animation:riseIn .4s ease-out 17.0s both, tap 1.3s ease-in-out 17.4s infinite">👆</div>
+    <div class="ripple" style="animation:rip 1.3s ease-out 21.6s infinite"></div>
+    <div class="hand" style="animation:riseIn .4s ease-out 21.2s both, tap 1.3s ease-in-out 21.6s infinite">👆</div>
    </div>
    <div class="info">
-    <div style="animation:riseIn .5s ease-out 17.1s both">🛵 FREE delivery<b>within 3km</b></div>
-    <div style="animation:riseIn .5s ease-out 17.3s both">⏰ Open daily<b>6:30 AM – 9:30 PM</b></div>
+    <div style="animation:riseIn .5s ease-out 21.3s both">🛵 FREE delivery<b>within 3km</b></div>
+    <div style="animation:riseIn .5s ease-out 21.5s both">⏰ Open daily<b>6:30 AM – 9:30 PM</b></div>
    </div>
-   <div class="offer" style="animation:popIn .6s cubic-bezier(.3,1.7,.5,1) 17.7s both, wpulse 2s ease-in-out 18.6s infinite">🍕 2 Large Pizzas <span>Rs. 2,500</span> · 12 PM – 8 PM · till Dec 24</div>
-   <div style="margin-top:30px;font-weight:600;font-size:26px;color:rgba(255,248,231,.85);animation:riseIn .5s ease-out 18.0s both">📍 Near Dissanayake Garden, Rathnapura Rd, Udagama, Embilipitiya</div>
+   <div class="offer" style="animation:popIn .6s cubic-bezier(.3,1.7,.5,1) 21.9s both, wpulse 2s ease-in-out 22.8s infinite">🍕 Rs. 1,000 OFF on pizza bills of <span>Rs. 4,000+</span> · till Jan 5</div>
+   <div style="margin-top:30px;font-weight:600;font-size:26px;color:rgba(255,248,231,.85);animation:riseIn .5s ease-out 22.2s both">📍 Near Dissanayake Garden, Rathnapura Rd, Udagama, Embilipitiya</div>
   </div>
   <div id="cf"></div>
  </div>
 
  <!-- persistent order bar for scenes A-C -->
- <div class="bar" style="animation:barIn .6s cubic-bezier(.3,1.4,.5,1) .9s both, barOut .4s ease-in 15.3s forwards">
+ <div class="bar" style="animation:barIn .6s cubic-bezier(.3,1.4,.5,1) .9s both, barOut .4s ease-in 19.5s forwards">
   <div class="wa" style="animation:wpulse 2.4s ease-in-out 3s infinite">
    <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#fff"/><path fill="#25D366" d="M16 5.5a10.4 10.4 0 0 0-9 15.6L5.6 26.5l5.5-1.4A10.4 10.4 0 1 0 16 5.5zm0 19a8.6 8.6 0 0 1-4.4-1.2l-.3-.2-3.3.9.9-3.2-.2-.3A8.6 8.6 0 1 1 16 24.5zm4.7-6.4c-.3-.1-1.5-.8-1.8-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a7 7 0 0 1-3.5-3c-.3-.5.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.3-.5-.4z"/></svg>
    <div><div class="l">Order on WhatsApp</div><div class="n">076 868 0223</div></div>
@@ -184,15 +184,17 @@ PZ.forEach((r,i)=>{const d=0.85+i*0.2;
  <div class="n" style="font-size:32px">${r[0]}${r[3]?`<span class="tg">${r[3]}</span>`:''}</div>
  <div class="p" style="font-size:32px;animation:shimmer 1.2s ease-in-out ${3.2+i*0.25}s 2">${R(r[1])}</div><div class="p" style="font-size:32px;animation:shimmer 1.2s ease-in-out ${3.3+i*0.25}s 2">${R(r[2])}</div></div>`});
 document.getElementById('pz').innerHTML=h;
-const RC=[['Egg Fried Rice','750','950'],['Chicken Fried Rice','950','1,450'],['Mix Chicken Fried Rice','1,200','1,650'],
-['Thai Chicken Rice','1,150','1,650'],['Thai Mix Rice','1,400','1,850'],['Nasi Goreng (Mix)','1,400','1,850']];
-h='<div class="colh" style="animation:riseIn .4s ease-out 8.2s both"><span style="width:170px">Medium</span><span style="width:170px">Large</span></div>';
-RC.forEach((r,i)=>{const d=8.35+i*0.2;
- h+=`<div class="row" style="padding:24px 22px;margin-bottom:18px;animation:${i%2?'rowInR':'rowIn'} .5s cubic-bezier(.2,1.2,.4,1) ${d}s both">
- <div class="n" style="font-size:34px">${r[0]}</div><div class="p" style="width:170px;font-size:34px;animation:shimmer 1.2s ease-in-out ${10.2+i*0.2}s 2">${R(r[1])}</div><div class="p" style="width:170px;font-size:34px;animation:shimmer 1.2s ease-in-out ${10.3+i*0.2}s 2">${R(r[2])}</div></div>`});
+const RC=[['Egg Fried Rice','750','950'],['Chicken Fried Rice','950','1,450'],['Mix Fried Rice','1,200','1,650'],
+['Thai Chicken Rice','1,150','1,650'],['Thai Mix Rice','1,400','1,850'],['Nasi Goreng (All Meat)','1,500','1,900'],
+'KOTTU',['Chicken Cheese Kottu','1,100','1,950'],['Chicken Kottu','1,000','1,850'],['Egg Kottu','800','1,600']];
+h='<div class="colh" style="animation:riseIn .4s ease-out 10.6s both"><span style="width:170px">Medium</span><span style="width:170px">Large</span></div>';
+RC.forEach((r,i)=>{const d=10.75+i*0.17;
+ if(typeof r==='string'){h+=`<div style="margin:6px 0 10px;animation:popIn .45s cubic-bezier(.3,1.7,.5,1) ${d}s both"><span class="badge" style="font-size:18px;padding:5px 16px">${r}</span></div>`;return;}
+ h+=`<div class="row" style="padding:12px 20px;margin-bottom:9px;animation:${i%2?'rowInR':'rowIn'} .5s cubic-bezier(.2,1.2,.4,1) ${d}s both">
+ <div class="n" style="font-size:31px">${r[0]}</div><div class="p" style="width:170px;font-size:31px;animation:shimmer 1.2s ease-in-out ${12.6+i*0.15}s 2">${R(r[1])}</div><div class="p" style="width:170px;font-size:31px;animation:shimmer 1.2s ease-in-out ${12.7+i*0.15}s 2">${R(r[2])}</div></div>`});
 document.getElementById('rc').innerHTML=h;
 // short-eats icons
-const E=[['🥐',120,120,12.9],['🥟',492,90,13.05],['🌭',860,120,13.2],['🥪',120,930,13.5],['🍩',492,960,13.65],['🧁',860,930,13.8]];
+const E=[['🥐',120,120,16.3],['🥟',492,90,16.45],['🌭',860,120,16.6],['🥪',120,930,16.9],['🍩',492,960,17.05],['🧁',860,930,17.2]];
 document.getElementById('emo').innerHTML=E.map(([e,x,y,d],i)=>`<div class="emo" style="left:${x}px;top:${y}px;animation:emoIn .5s cubic-bezier(.3,1.7,.5,1) ${d}s both, float ${1.6+i*.2}s ease-in-out ${d+.5}s infinite">${e}</div>`).join('');
 // sparkles
 document.getElementById('sp').innerHTML=[[120,300,.3],[980,260,1.1],[520,180,2.0],[60,900,2.7],[1010,780,3.5],[880,140,4.2],[300,1050,5.0],[700,980,5.8]]
@@ -200,7 +202,7 @@ document.getElementById('sp').innerHTML=[[120,300,.3],[980,260,1.1],[520,180,2.0
 // end confetti burst
 const C=['#F5C518','#FF3B30','#FFFFFF','#25D366','#FFE066'];let c='';
 for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,r=300+Math.random()*420;
- c+=`<i class="conf" style="left:540px;top:330px;background:${C[i%5]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r*0.8+200}px;animation-delay:${16.0+Math.random()*0.1}s"></i>`;}
+ c+=`<i class="conf" style="left:540px;top:330px;background:${C[i%5]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r*0.8+200}px;animation-delay:${20.2+Math.random()*0.1}s"></i>`;}
 document.getElementById('cf').innerHTML=c;
 </script>
 </body></html>
