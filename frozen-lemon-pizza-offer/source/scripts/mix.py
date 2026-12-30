@@ -4,7 +4,7 @@ from scipy.signal import butter, sosfilt
 from scipy.io import wavfile
 
 V = sys.argv[1]; OUT = sys.argv[2]
-SR = 44100; D = 46.5; n = int(SR * D); t = np.arange(n) / SR
+SR = 44100; D = 52.0; n = int(SR * D); t = np.arange(n) / SR
 rng = np.random.default_rng(5)
 def flt(x, k, f, o=2): return sosfilt(butter(o, f, btype=k, fs=SR, output='sos'), x)
 def ks(d): return np.arange(int(d * SR)) / SR
@@ -64,7 +64,7 @@ for ts, s, g in [(0, whoosh(.5), .25), (0.45, boom(), .4)] + [(0.9 + i * 0.2, po
 
 # ---- voiceover ----
 VO = np.zeros(n)
-places = [(1, 0.7), (2, 16.6), (3, 26.2), (4, 32.2), (5, 36.3)]
+places = [(1, 0.7), (2, 16.6), (3, 26.2), (4, 32.2), (5, 36.3), (6, 46.2)]
 for i, ts in places:
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{V}/vo/vo{i}.mp3', '-af', 'atempo=1.06,highpass=f=80',
                           '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
