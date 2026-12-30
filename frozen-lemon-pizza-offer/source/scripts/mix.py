@@ -64,7 +64,7 @@ for ts, s, g in [(0, whoosh(.5), .25), (0.45, boom(), .4)] + [(0.9 + i * 0.2, po
 
 # ---- voiceover ----
 VO = np.zeros(n)
-places = [(1, 0.7), (2, 16.6), (3, 26.2), (4, 32.4), (5, 36.3)]
+places = [(1, 0.7), (2, 16.6), (3, 26.2), (4, 32.2), (5, 36.3)]
 for i, ts in places:
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{V}/vo/vo{i}.mp3', '-af', 'atempo=1.06,highpass=f=80',
                           '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
