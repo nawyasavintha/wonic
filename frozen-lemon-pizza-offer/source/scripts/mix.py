@@ -4,7 +4,7 @@ from scipy.signal import butter, sosfilt
 from scipy.io import wavfile
 
 V = sys.argv[1]; OUT = sys.argv[2]
-SR = 44100; D = 45.5; n = int(SR * D); t = np.arange(n) / SR
+SR = 44100; D = 46.5; n = int(SR * D); t = np.arange(n) / SR
 rng = np.random.default_rng(5)
 def flt(x, k, f, o=2): return sosfilt(butter(o, f, btype=k, fs=SR, output='sos'), x)
 def ks(d): return np.arange(int(d * SR)) / SR
