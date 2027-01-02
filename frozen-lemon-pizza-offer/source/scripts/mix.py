@@ -4,7 +4,8 @@ from scipy.signal import butter, sosfilt
 from scipy.io import wavfile
 
 V = sys.argv[1]; OUT = sys.argv[2]
-SR = 44100; D = 52.0; n = int(SR * D); t = np.arange(n) / SR
+XF = float(sys.argv[3]) if len(sys.argv) > 3 else 16.0   # global time where the menu part starts
+SR = 44100; D = XF + 36.0; n = int(SR * D); t = np.arange(n) / SR
 rng = np.random.default_rng(5)
 def flt(x, k, f, o=2): return sosfilt(butter(o, f, btype=k, fs=SR, output='sos'), x)
 def ks(d): return np.arange(int(d * SR)) / SR
@@ -55,7 +56,7 @@ for ts, s, g in [(0.3, pop(700), .25), (0.5, whoosh(.5, 500, 4000), .15), (0.75,
                  (3.6, slash(), .2), (4.25, ching(), .28), (4.95, thud(), .4), (5.78, chime(), .2), (7.0, whoosh(.6, 250, 2500), .22), (7.45, ping(), .25)]:
     put(FX, s, ts, g)
 # menu part starts at global 16.0
-O = 16.0
+O = XF
 for ts, s, g in [(0, whoosh(.5), .25), (0.45, boom(), .4)] + [(0.9 + i * 0.2, pop(650 + 60 * i), .13) for i in range(7)] + \
     [(2.6, ching(), .2), (9.6, whoosh(.6, 250, 3500), .28), (10.2, boom(), .32)] + [(10.75 + i * 0.17, pop(650 + 50 * i), .12) for i in range(10)] + \
     [(15.9, whoosh(.5), .25), (16.4, boom(), .3), (16.75, boom(), .42), (17.15, boom(), .32)] + [(d, boing(), .12) for d in (16.3, 16.45, 16.6, 16.9, 17.05, 17.2)] + \
@@ -64,7 +65,7 @@ for ts, s, g in [(0, whoosh(.5), .25), (0.45, boom(), .4)] + [(0.9 + i * 0.2, po
 
 # ---- voiceover ----
 VO = np.zeros(n)
-places = [(1, 0.7), (2, 16.6), (3, 26.2), (4, 32.2), (5, 36.3), (6, 46.2)]
+places = [(1, 0.7)] + [(i, XF + d) for i, d in ((2, 0.6), (3, 10.2), (4, 16.2), (5, 20.3), (6, 30.2))]
 for i, ts in places:
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{V}/vo/vo{i}.mp3', '-af', 'atempo=1.06,highpass=f=80',
                           '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
